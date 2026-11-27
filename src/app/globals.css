@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Ink + paper + saffron accent — professional NCR networking radar */
+    --background: 40 33% 97%;
+    --foreground: 210 35% 12%;
+    --card: 40 40% 99%;
+    --card-foreground: 210 35% 12%;
+    --popover: 40 40% 99%;
+    --popover-foreground: 210 35% 12%;
+    --primary: 210 42% 16%;
+    --primary-foreground: 40 33% 97%;
+    --secondary: 178 28% 90%;
+    --secondary-foreground: 178 45% 18%;
+    --muted: 40 18% 92%;
+    --muted-foreground: 210 12% 40%;
+    --accent: 32 92% 48%;
+    --accent-foreground: 30 40% 10%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 16% 86%;
+    --input: 210 16% 86%;
+    --ring: 32 92% 48%;
+    --radius: 0.65rem;
+    --chart-1: 32 92% 48%;
+    --chart-2: 178 45% 32%;
+    --chart-3: 210 42% 28%;
+    --chart-4: 18 70% 45%;
+    --chart-5: 200 30% 50%;
+    --sidebar: 40 30% 96%;
+    --sidebar-foreground: 210 35% 12%;
+    --sidebar-primary: 210 42% 16%;
+    --sidebar-primary-foreground: 40 33% 97%;
+    --sidebar-accent: 178 28% 90%;
+    --sidebar-accent-foreground: 178 45% 18%;
+    --sidebar-border: 210 16% 86%;
+    --sidebar-ring: 32 92% 48%;
+    --ink: 210 42% 16%;
+    --teal: 178 45% 28%;
+    --saffron: 32 92% 48%;
+    --paper: 40 33% 97%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% -10%, hsl(178 40% 88% / 0.7), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 0%, hsl(32 90% 88% / 0.45), transparent 50%),
+      linear-gradient(180deg, hsl(40 33% 97%) 0%, hsl(40 20% 94%) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+  }
+
+  .font-sans-ui {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .radar-grid {
+    background-image:
+      linear-gradient(hsl(210 16% 86% / 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(210 16% 86% / 0.55) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.55s ease-out both;
+}
+
+.animate-rise-delay-1 {
+  animation: rise-in 0.55s ease-out 0.08s both;
+}
+
+.animate-rise-delay-2 {
+  animation: rise-in 0.55s ease-out 0.16s both;
+}
+
+.animate-rise-delay-3 {
+  animation: rise-in 0.55s ease-out 0.24s both;
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 1.5px solid hsl(var(--saffron));
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+.radar-sweep {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    hsl(178 45% 28% / 0.18) 40deg,
+    transparent 70deg
+  );
+  animation: sweep 8s linear infinite;
+}
