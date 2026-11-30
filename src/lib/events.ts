@@ -47,13 +47,45 @@ export function formatDateRange(event: NcrEvent): string {
   return `${start.toLocaleDateString("en-IN", opts)} – ${end.toLocaleDateString("en-IN", opts)}`;
 }
 
+export const NCR_CITIES = new Set<EventCity>([
+  "New Delhi",
+  "Gurugram",
+  "Noida",
+  "Greater Noida",
+  "Delhi NCR",
+]);
+
 export interface EventFilters {
   query?: string;
   category?: EventCategory | "all";
   city?: EventCity | "all";
-  timeframe?: "upcoming" | "past" | "all";
+  dateFrom?: string;
+  dateTo?: string;
   interest?: InterestStatus | "all";
   darveoFitOnly?: boolean;
+}
+
+export function toIsoDate(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+export function matchesCityFilter(event: NcrEvent, city?: EventCity | "all"): boolean {
+  if (!city || city === "all") return true;
+  if (city === "Delhi NCR") return NCR_CITIES.has(event.city);
+  return event.city === city;
+}
+
+export function matchesDateRange(
+  event: NcrEvent,
+  dateFrom?: string,
+  dateTo?: string
+): boolean {
+  if (dateFrom && event.endDate < dateFrom) return false;
+  if (dateTo && event.startDate > dateTo) return false;
+  return true;
 }
 
 const DARVEO_TAGS = new Set([
@@ -93,20 +125,15 @@ export function filterEvents(
   interestMap: Record<string, InterestStatus> = {}
 ): NcrEvent[] {
   const q = filters.query?.trim().toLowerCase();
-  const timeframe = filters.timeframe ?? "upcoming";
 
   return events
     .filter((event) => {
-      const upcoming = isUpcoming(event);
-      if (timeframe === "upcoming" && !upcoming) return false;
-      if (timeframe === "past" && upcoming) return false;
+      if (!matchesDateRange(event, filters.dateFrom, filters.dateTo)) return false;
 
       if (filters.category && filters.category !== "all" && event.category !== filters.category) {
         return false;
       }
-      if (filters.city && filters.city !== "all" && event.city !== filters.city) {
-        return false;
-      }
+      if (!matchesCityFilter(event, filters.city)) return false;
       if (filters.darveoFitOnly && !scoresDarveoFit(event)) return false;
 
       const status = interestMap[event.id] ?? "none";

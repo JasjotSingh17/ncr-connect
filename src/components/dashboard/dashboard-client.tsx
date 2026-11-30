@@ -3,7 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { EventCard } from "@/components/dashboard/event-card";
-import { FiltersBar, type FiltersState } from "@/components/dashboard/filters-bar";
+import {
+  FiltersBar,
+  defaultDateFrom,
+  type FiltersState,
+} from "@/components/dashboard/filters-bar";
 import { StatsRow } from "@/components/dashboard/stats-row";
 import { filterEvents, getDashboardStats } from "@/lib/events";
 import {
@@ -17,17 +21,20 @@ interface ApiPayload {
   events: NcrEvent[];
 }
 
-const DEFAULT_FILTERS: FiltersState = {
-  query: "",
-  category: "all",
-  city: "all",
-  timeframe: "upcoming",
-  interest: "all",
-  darveoFitOnly: false,
-};
+function createDefaultFilters(): FiltersState {
+  return {
+    query: "",
+    category: "all",
+    city: "all",
+    dateFrom: defaultDateFrom(),
+    dateTo: undefined,
+    interest: "all",
+    darveoFitOnly: false,
+  };
+}
 
 export function DashboardClient() {
-  const [filters, setFilters] = useState<FiltersState>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState<FiltersState>(createDefaultFilters);
   const [interest, setInterest] = useState<InterestMap>({});
   const [events, setEvents] = useState<NcrEvent[]>([]);
   const [loading, setLoading] = useState(true);
@@ -97,13 +104,13 @@ export function DashboardClient() {
         <div className="rounded-2xl border border-dashed border-border bg-card/60 px-6 py-14 text-center">
           <p className="font-display text-2xl text-ink">No events match</p>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-            Try clearing filters, switch to Past to see the ET CPO summit you missed, or
-            open Data sources to wire more feeds.
+            Try clearing filters, widen the date range on the calendar, or open Data
+            sources to wire more feeds.
           </p>
           <button
             type="button"
             className="mt-4 text-sm font-medium text-teal underline-offset-4 hover:underline"
-            onClick={() => setFilters(DEFAULT_FILTERS)}
+            onClick={() => setFilters(createDefaultFilters())}
           >
             Reset filters
           </button>

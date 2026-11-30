@@ -1,7 +1,17 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { useMemo, useState } from "react";
+import { CalendarIcon, Search, X } from "lucide-react";
+import type { DateRange } from "react-day-picker";
+import { format } from "date-fns";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import {
   Select,
   SelectContent,
@@ -10,15 +20,22 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CATEGORY_LABELS, CITY_OPTIONS } from "@/data/events";
+import { parseLocalDate, startOfToday, toIsoDate } from "@/lib/events";
 import type { EventCategory, EventCity, InterestStatus } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 export interface FiltersState {
   query: string;
   category: EventCategory | "all";
   city: EventCity | "all";
-  timeframe: "upcoming" | "past" | "all";
+  dateFrom?: string;
+  dateTo?: string;
   interest: InterestStatus | "all";
   darveoFitOnly: boolean;
+}
+
+export function defaultDateFrom(): string {
+  return toIsoDate(startOfToday());
 }
 
 interface FiltersBarProps {
@@ -26,9 +43,55 @@ interface FiltersBarProps {
   onChange: (next: FiltersState) => void;
 }
 
+function formatRangeLabel(dateFrom?: string, dateTo?: string): string {
+  if (!dateFrom && !dateTo) return "All dates";
+  if (dateFrom && !dateTo) {
+    const from = parseLocalDate(dateFrom);
+    if (dateFrom === toIsoDate(startOfToday())) return "From today";
+    return `From ${format(from, "d MMM yyyy")}`;
+  }
+  if (!dateFrom && dateTo) {
+    return `Until ${format(parseLocalDate(dateTo), "d MMM yyyy")}`;
+  }
+  const from = parseLocalDate(dateFrom!);
+  const to = parseLocalDate(dateTo!);
+  if (dateFrom === dateTo) return format(from, "d MMM yyyy");
+  return `${format(from, "d MMM")} – ${format(to, "d MMM yyyy")}`;
+}
+
 export function FiltersBar({ value, onChange }: FiltersBarProps) {
   const set = <K extends keyof FiltersState>(key: K, v: FiltersState[K]) =>
     onChange({ ...value, [key]: v });
+
+  const [open, setOpen] = useState(false);
+
+  const selectedRange = useMemo<DateRange | undefined>(() => {
+    if (!value.dateFrom && !value.dateTo) return undefined;
+    return {
+      from: value.dateFrom ? parseLocalDate(value.dateFrom) : undefined,
+      to: value.dateTo ? parseLocalDate(value.dateTo) : undefined,
+    };
+  }, [value.dateFrom, value.dateTo]);
+
+  const isDefaultRange =
+    value.dateFrom === defaultDateFrom() && value.dateTo === undefined;
+
+  const onRangeSelect = (range: DateRange | undefined) => {
+    onChange({
+      ...value,
+      dateFrom: range?.from ? toIsoDate(range.from) : undefined,
+      dateTo: range?.to ? toIsoDate(range.to) : undefined,
+    });
+  };
+
+  const clearToDefault = () => {
+    onChange({
+      ...value,
+      dateFrom: defaultDateFrom(),
+      dateTo: undefined,
+    });
+    setOpen(false);
+  };
 
   return (
     <div className="rounded-2xl border border-border/80 bg-card/85 p-4 shadow-sm backdrop-blur-sm">
@@ -69,7 +132,7 @@ export function FiltersBar({ value, onChange }: FiltersBarProps) {
             <SelectValue placeholder="City" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All NCR cities</SelectItem>
+            <SelectItem value="all">All cities</SelectItem>
             {CITY_OPTIONS.map((city) => (
               <SelectItem key={city} value={city}>
                 {city}
@@ -78,19 +141,48 @@ export function FiltersBar({ value, onChange }: FiltersBarProps) {
           </SelectContent>
         </Select>
 
-        <Select
-          value={value.timeframe}
-          onValueChange={(v) => set("timeframe", v as FiltersState["timeframe"])}
-        >
-          <SelectTrigger aria-label="Timeframe">
-            <SelectValue placeholder="When" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="upcoming">Upcoming</SelectItem>
-            <SelectItem value="past">Past / missed</SelectItem>
-            <SelectItem value="all">All dates</SelectItem>
-          </SelectContent>
-        </Select>
+        <Popover open={open} onOpenChange={setOpen}>
+          <PopoverTrigger asChild>
+            <Button
+              variant="outline"
+              className={cn(
+                "h-9 w-full justify-start gap-2 px-3 font-normal",
+                !value.dateFrom && !value.dateTo && "text-muted-foreground"
+              )}
+              aria-label="Date range"
+            >
+              <CalendarIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
+              <span className="truncate">
+                {formatRangeLabel(value.dateFrom, value.dateTo)}
+              </span>
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-auto p-0" align="start">
+            <Calendar
+              mode="range"
+              numberOfMonths={1}
+              defaultMonth={selectedRange?.from ?? startOfToday()}
+              selected={selectedRange}
+              onSelect={onRangeSelect}
+            />
+            <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-2">
+              <p className="text-xs text-muted-foreground">
+                Click start, then end date
+              </p>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="h-7 gap-1 px-2 text-xs"
+                onClick={clearToDefault}
+                disabled={isDefaultRange}
+              >
+                <X className="h-3 w-3" />
+                Reset
+              </Button>
+            </div>
+          </PopoverContent>
+        </Popover>
 
         <Select
           value={value.interest}
