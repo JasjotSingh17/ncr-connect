@@ -78,6 +78,38 @@ export const EVENT_SOURCES: EventSource[] = [
     categories: ["startup", "ai-tech", "cxo-networking"],
   },
   {
+    id: "indianevents",
+    name: "IndianEvents.org public API",
+    kind: "api",
+    url: "https://indianevents.org/developers",
+    coverage:
+      "Free, no-key JSON feed of India events by place and topic (business-networking, food, exhibitions, seminars).",
+    howToUse:
+      "Already wired into /api/events. Auto-pulls B2B-ish topics for target cities, filters nightlife/consumer noise, merges with curated.",
+    reliability: "medium",
+    free: true,
+    categories: [
+      "trade-expo",
+      "food-distribution",
+      "startup",
+      "cxo-networking",
+      "d2c-brand",
+    ],
+  },
+  {
+    id: "tradefest",
+    name: "Tradefest public API",
+    kind: "api",
+    url: "https://api.tradefest.io/v1/docs",
+    coverage:
+      "Free trade-show catalog. City keyword search (Delhi, Mumbai, Pune, Bengaluru, Kolkata) returns B2B fairs.",
+    howToUse:
+      "Already wired into /api/events. Client-side date + city + B2B filters; verify dates on organiser sites before travel.",
+    reliability: "medium",
+    free: true,
+    categories: ["trade-expo", "logistics", "packaging-print", "textile-apparel"],
+  },
+  {
     id: "allevents",
     name: "AllEvents.in (Delhi)",
     kind: "aggregator",
@@ -85,10 +117,23 @@ export const EVENT_SOURCES: EventSource[] = [
     coverage:
       "Broad city listings with schema.org Event markup — meetups, workshops, community nights.",
     howToUse:
-      "Use city + category pages for discovery. For bulk/API access contact support@allevents.in. Cite AllEvents when surfacing listings.",
+      "Use city + category pages for discovery. Paid developer API exists but is optional — free HTML discovery still works. Cite AllEvents when surfacing listings.",
     reliability: "medium",
     free: true,
     categories: ["startup", "ai-tech", "cxo-networking"],
+  },
+  {
+    id: "meta-ai-chat",
+    name: "Meta AI chat (discovery only)",
+    kind: "manual",
+    url: "https://www.meta.ai/",
+    coverage:
+      "Consumer chatbot can list networking / B2B / exhibition leads from web search. Not an app API — cannot auto-feed the dashboard.",
+    howToUse:
+      "Use for lead discovery only. Prefer free live APIs (IndianEvents, Tradefest) and curated official calendars for the shared feed.",
+    reliability: "low",
+    free: true,
+    categories: ["trade-expo", "startup", "cxo-networking", "d2c-brand"],
   },
   {
     id: "delhi2go",
@@ -98,7 +143,7 @@ export const EVENT_SOURCES: EventSource[] = [
     coverage:
       "JSON API for Delhi NCR events (name, date, venue, category, tickets). Consumer + nightlife heavy; filter for business categories.",
     howToUse:
-      "Request an API key, set DELHI2GO_API_KEY, and pull a rolling 30–60 day window. Keep the curated B2B feed as the primary signal.",
+      "Optional. Request an API key, set DELHI2GO_API_KEY, and pull a rolling 30–60 day window. Keep the curated B2B feed as the primary signal.",
     reliability: "medium",
     free: false,
     categories: ["startup", "ai-tech"],

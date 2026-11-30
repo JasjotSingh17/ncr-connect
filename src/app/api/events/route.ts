@@ -1,19 +1,44 @@
 import { NextResponse } from "next/server";
 import { CURATED_EVENTS } from "@/data/events";
+import { fetchIndianEventsLive } from "@/lib/live-feeds/indianevents";
+import { fetchTradefestLive } from "@/lib/live-feeds/tradefest";
+import { mergeUnique } from "@/lib/live-feeds/shared";
 import type { NcrEvent } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Returns curated Delhi NCR events. When DELHI2GO_API_KEY is set,
- * appends a filtered slice of delhi2go business-ish categories.
- * Without the key, the curated feed alone is returned (local/sample mode).
+ * Curated B2B events plus free live pulls (IndianEvents.org, Tradefest).
+ * Optional DELHI2GO_API_KEY still merges a filtered Delhi city feed.
  */
 export async function GET() {
-  const events: NcrEvent[] = [...CURATED_EVENTS];
-  let liveFeed: "off" | "ok" | "error" = "off";
-  let liveNote =
-    "Showing curated B2B feed. Add DELHI2GO_API_KEY to pull live city listings.";
+  let events: NcrEvent[] = [...CURATED_EVENTS];
+  const notes: string[] = ["Curated B2B seed"];
+  let anyLiveOk = false;
+  let anyLiveError = false;
+
+  const [indian, tradefest] = await Promise.all([
+    fetchIndianEventsLive(),
+    fetchTradefestLive(),
+  ]);
+
+  if (indian.ok) {
+    events = mergeUnique(events, indian.events);
+    notes.push(`IndianEvents +${indian.events.length}`);
+    anyLiveOk = true;
+  } else {
+    anyLiveError = true;
+    notes.push(`IndianEvents unavailable${indian.error ? `: ${indian.error}` : ""}`);
+  }
+
+  if (tradefest.ok) {
+    events = mergeUnique(events, tradefest.events);
+    notes.push(`Tradefest +${tradefest.events.length}`);
+    anyLiveOk = true;
+  } else {
+    anyLiveError = true;
+    notes.push(`Tradefest unavailable${tradefest.error ? `: ${tradefest.error}` : ""}`);
+  }
 
   const apiKey = process.env.DELHI2GO_API_KEY;
   if (apiKey) {
@@ -56,41 +81,50 @@ export async function GET() {
           );
         })
         .slice(0, 40)
-        .map((e): NcrEvent => ({
-          id: `delhi2go-${e.slug ?? e.url}`,
-          title: e.name,
-          description: `${e.category ?? "Event"} listed via delhi2go in ${e.area ?? "Delhi NCR"}.`,
-          category: "startup",
-          startDate: e.date,
-          endDate: e.end_date || e.date,
-          startTime: e.time,
-          venue: e.venue || "Delhi NCR",
-          city: "Delhi NCR",
-          area: e.area,
-          url: e.url,
-          organizer: e.organiser || "delhi2go listing",
-          sourceId: "delhi2go",
-          tags: [e.category ?? "city-event", "live-feed"],
-          whyRelevant:
-            "Live city listing — open the page and judge fit for Darveo networking.",
-          audience: "Varies by organiser",
-        }));
-      events.push(...mapped);
-      liveFeed = "ok";
-      liveNote = `Merged ${mapped.length} filtered delhi2go listings with the curated feed.`;
+        .map(
+          (e): NcrEvent => ({
+            id: `delhi2go-${e.slug ?? e.url}`,
+            title: e.name,
+            description: `${e.category ?? "Event"} listed via delhi2go in ${e.area ?? "Delhi NCR"}.`,
+            category: "startup",
+            startDate: e.date,
+            endDate: e.end_date || e.date,
+            startTime: e.time,
+            venue: e.venue || "Delhi NCR",
+            city: "Delhi NCR",
+            area: e.area,
+            url: e.url,
+            organizer: e.organiser || "delhi2go listing",
+            sourceId: "delhi2go",
+            tags: [e.category ?? "city-event", "live-feed"],
+            whyRelevant:
+              "Live city listing — open the page and judge fit for Darveo networking.",
+            audience: "Varies by organiser",
+          })
+        );
+      events = mergeUnique(events, mapped);
+      notes.push(`delhi2go +${mapped.length}`);
+      anyLiveOk = true;
     } catch {
-      liveFeed = "error";
-      liveNote =
-        "DELHI2GO_API_KEY is set but the live pull failed. Curated feed only.";
+      anyLiveError = true;
+      notes.push("delhi2go failed");
     }
   }
+
+  const liveFeed: "off" | "ok" | "error" | "partial" = anyLiveOk
+    ? anyLiveError
+      ? "partial"
+      : "ok"
+    : anyLiveError
+      ? "error"
+      : "off";
 
   return NextResponse.json({
     generatedAt: new Date().toISOString(),
     liveFeed,
-    liveNote,
+    liveNote: notes.join(" · "),
     count: events.length,
     events,
-    sampleData: liveFeed !== "ok",
+    sampleData: liveFeed !== "ok" && liveFeed !== "partial",
   });
 }

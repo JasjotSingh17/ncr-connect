@@ -27,8 +27,9 @@ export default function SourcesPage() {
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
             There is no single feed for the mix you care about — design festivals, CXO
             summits, logistics expos, food-distribution fairs, and AI/startup rooms across
-            major cities. The durable approach is a curated core plus official venue and
-            organiser calendars.
+            major cities. The durable approach is a curated core, official venue calendars,
+            plus free live APIs (IndianEvents.org and Tradefest) that auto-merge into the
+            dashboard. Meta AI chat can surface leads but cannot feed the app directly.
           </p>
         </section>
 
@@ -42,12 +43,12 @@ export default function SourcesPage() {
             {
               icon: Layers3,
               title: "Layer 2 — Aggregators",
-              body: "AllEvents.in and Meetup catch chapter nights and mixers that never hit expo calendars. Good for mid-week options.",
+              body: "AllEvents.in and Meetup catch chapter nights and mixers that never hit expo calendars. Good for mid-week options. AllEvents bulk API is paid — optional.",
             },
             {
               icon: Plug,
-              title: "Layer 3 — Live API",
-              body: "Optional city APIs (e.g. delhi2go) can add volume later. Curated logistics and food calendars stay the primary signal.",
+              title: "Layer 3 — Free live APIs",
+              body: "IndianEvents.org and Tradefest auto-pull into /api/events (no paid key). Optional delhi2go still works if you add a key. Curated calendars stay the high-trust spine.",
             },
           ].map((item, i) => {
             const Icon = item.icon;
@@ -81,9 +82,9 @@ export default function SourcesPage() {
               invite-only CXO rooms.
             </li>
             <li>
-              <strong className="text-ink">3. Optional live city feed.</strong> Add a
-              delhi2go key (or AllEvents partnership) and filter to business / tech /
-              conference categories so nightlife noise stays out.
+              <strong className="text-ink">3. Free live auto-pull (done).</strong>{" "}
+              IndianEvents + Tradefest merge into the dashboard with city and B2B filters.
+              Optional: add DELHI2GO_API_KEY or a paid AllEvents key later for more volume.
             </li>
             <li>
               <strong className="text-ink">4. Alerts.</strong> Email or Slack digest for

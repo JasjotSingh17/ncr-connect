@@ -31,8 +31,8 @@ export default function HomePage() {
                 How data gets in
               </p>
               <p className="mt-2 text-sm leading-relaxed text-paper/80">
-                Today: curated official calendars (ITPO, LogiMAT, AAHAR, IndusFood,
-                venue calendars). Full playbook on Data sources.
+                Curated official calendars plus free live pulls from IndianEvents.org and
+                Tradefest. Full playbook on Data sources.
               </p>
               <Link
                 href="/sources"
