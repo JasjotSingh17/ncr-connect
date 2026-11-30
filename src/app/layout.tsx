@@ -13,9 +13,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "NCR Radar — Delhi events for Darveo",
+  title: "NCR Radar — India B2B events for Darveo",
   description:
-    "Dashboard of design, CXO, trade and AI networking events across Delhi NCR so you can decide where to show up.",
+    "Dashboard of design, CXO, logistics, food-distribution and AI networking events across Delhi NCR, Mumbai, Pune, Bengaluru and Kolkata.",
 };
 
 export default function RootLayout({

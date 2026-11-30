@@ -3,14 +3,20 @@ export type EventCategory =
   | "ai-tech"
   | "cxo-networking"
   | "trade-expo"
-  | "startup";
+  | "startup"
+  | "logistics"
+  | "food-distribution";
 
 export type EventCity =
   | "New Delhi"
   | "Gurugram"
   | "Noida"
   | "Greater Noida"
-  | "Delhi NCR";
+  | "Delhi NCR"
+  | "Mumbai"
+  | "Pune"
+  | "Bengaluru"
+  | "Kolkata";
 
 export type InterestStatus = "none" | "interested" | "going" | "skipped";
 

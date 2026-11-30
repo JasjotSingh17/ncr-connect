@@ -1,9 +1,10 @@
 import type { NcrEvent } from "@/lib/types";
 
 /**
- * Curated Delhi NCR events relevant to design/furniture networking,
- * CXO procurement summits, AI/tech, and startup ecosystem — tailored for
- * someone at Darveo (AI agentic solutions) deciding where to show up.
+ * Curated India B2B events relevant to design/furniture networking,
+ * CXO procurement summits, AI/tech, logistics, food distribution, and
+ * startup ecosystem — tailored for someone at Darveo (AI agentic solutions)
+ * deciding where to show up across NCR, Mumbai, Pune, Bengaluru and Kolkata.
  *
  * Dates verified from public organisers as of late Nov 2026.
  * Mark sample-only rows clearly in the UI via sourceId === "sample".
@@ -288,6 +289,355 @@ export const CURATED_EVENTS: NcrEvent[] = [
     audience: "Early-stage founders and operators",
     cost: "Free / RSVP",
   },
+
+  // —— Logistics & food / distribution (multi-city) ——
+  {
+    id: "annapoorna-inter-food-2026",
+    title: "Annapoorna Inter Food 2026",
+    description:
+      "International B2B food and beverage show at Bombay Exhibition Centre — manufacturers meeting importers, distributors and retail buyers.",
+    category: "food-distribution",
+    startDate: "2026-12-09",
+    endDate: "2026-12-11",
+    venue: "Bombay Exhibition Centre (NESCO)",
+    city: "Mumbai",
+    area: "Goregaon",
+    url: "https://www.annapoorna-world.com/",
+    organizer: "Annapoorna / Koelnmesse circuit",
+    sourceId: "annapoorna",
+    tags: ["food", "beverage", "distributors", "retail", "B2B"],
+    whyRelevant:
+      "Dense room of F&B brands and distributors — strong Darveo pipeline for AI agents in ordering, catalog and ops.",
+    audience: "F&B manufacturers, importers, distributors, retail buyers",
+  },
+  {
+    id: "india-bake-show-2026",
+    title: "India Bake Show 2026",
+    description:
+      "Baking industry trade show covering ingredients, equipment and small-to-mid bakery businesses across South India.",
+    category: "food-distribution",
+    startDate: "2026-12-04",
+    endDate: "2026-12-06",
+    venue: "NIMHANS Convention Centre",
+    city: "Bengaluru",
+    url: "https://indiabakeshow.com/",
+    organizer: "Homebakers / India Bake Show",
+    sourceId: "india-bake",
+    tags: ["bakery", "ingredients", "SMB", "distributors"],
+    whyRelevant:
+      "SMB bakery and ingredient operators who often need lightweight AI for inventory, demand and customer ops.",
+    audience: "Bakery businesses, ingredient suppliers, equipment vendors",
+    cost: "Visitor passes typically free",
+  },
+  {
+    id: "foodx-global-pune-2026",
+    title: "FoodX Global 2026",
+    description:
+      "Food processing, packaging, cold chain and HoReCa expo spanning the Pune industrial and distribution corridor.",
+    category: "food-distribution",
+    startDate: "2026-12-29",
+    endDate: "2026-12-31",
+    venue: "Auto Cluster Exhibition Centre, Chinchwad",
+    city: "Pune",
+    area: "Chinchwad",
+    url: "https://foodxglobalexpo.com/",
+    organizer: "A2B Global / Meera Group",
+    sourceId: "foodx",
+    tags: ["food-processing", "packaging", "cold-chain", "HoReCa", "distributors"],
+    whyRelevant:
+      "Combines food brands with cold-chain and packaging vendors — good for Darveo outreach into distribution ops.",
+    audience: "Food processors, distributors, packaging and cold-chain vendors",
+  },
+  {
+    id: "logimat-india-2027",
+    title: "LogiMAT India 2027",
+    subtitle: "Intralogistics, transportation & process management",
+    description:
+      "Satellite of LogiMAT Stuttgart — warehousing automation, material handling, cold chain, AMRs and AI/IoT in logistics.",
+    category: "logistics",
+    startDate: "2027-02-08",
+    endDate: "2027-02-10",
+    venue: "Bombay Exhibition Centre",
+    city: "Mumbai",
+    area: "Goregaon",
+    url: "https://www.logimat.in/",
+    organizer: "LogiMAT India",
+    sourceId: "logimat",
+    tags: ["warehousing", "automation", "AI", "intralogistics", "cold-chain"],
+    whyRelevant:
+      "Primary logistics buyer room in Mumbai — operators evaluating automation and AI for warehouse and fleet ops.",
+    audience: "Warehouse operators, 3PLs, material-handling OEMs, supply-chain leaders",
+  },
+  {
+    id: "indusfood-2027",
+    title: "IndusFood 2027",
+    description:
+      "National food sourcing and export platform connecting Indian F&B brands with retail, e-commerce and institutional buyers.",
+    category: "food-distribution",
+    startDate: "2027-01-08",
+    endDate: "2027-01-10",
+    venue: "India Expo Centre & Mart",
+    city: "Greater Noida",
+    url: "https://indusfood.co.in/",
+    organizer: "TPCI",
+    sourceId: "indusfood",
+    tags: ["food", "export", "retail", "distributors", "institutional"],
+    whyRelevant:
+      "Buyer density across retail and distribution — useful for Darveo intros into F&B growth brands.",
+    audience: "F&B brands, exporters, retail and institutional buyers",
+  },
+  {
+    id: "aahar-2027",
+    title: "AAHAR 2027 — International Food & Hospitality Fair",
+    description:
+      "India's largest food and hospitality B2B fair at Bharat Mandapam — producers, processors, hotel buyers and distributors.",
+    category: "food-distribution",
+    startDate: "2027-03-02",
+    endDate: "2027-03-06",
+    venue: "Bharat Mandapam (Halls 1–6, 8–14)",
+    city: "New Delhi",
+    area: "Pragati Maidan",
+    url: "https://www.aaharinternationalfair.com/",
+    organizer: "ITPO / MoFPI",
+    sourceId: "aahar",
+    tags: ["food", "hospitality", "processing", "distributors", "HoReCa"],
+    whyRelevant:
+      "Flagship national F&B buyer week — high volume of potential Darveo customers in food ops and hospitality.",
+    audience: "Food producers, processors, HoReCa buyers, distributors",
+    cost: "Trade visitor pre-registration",
+  },
+  {
+    id: "india-warehousing-show-2027",
+    title: "India Warehousing Show 2027",
+    description:
+      "India's leading warehousing, logistics, material handling and supply-chain expo at Yashobhoomi.",
+    category: "logistics",
+    startDate: "2027-06-24",
+    endDate: "2027-06-26",
+    venue: "Yashobhoomi (IICC), Dwarka",
+    city: "New Delhi",
+    area: "Dwarka",
+    url: "https://www.indiawarehousingshow.com/",
+    organizer: "India Warehousing Show",
+    sourceId: "iws",
+    tags: ["warehousing", "logistics", "material-handling", "supply-chain", "automation"],
+    whyRelevant:
+      "NCR's flagship warehouse-operator gathering — natural fit for AI agentic ops and orchestration conversations.",
+    audience: "Warehouse owners, 3PLs, logistics tech and MH vendors",
+  },
+  {
+    id: "iw-expo-mumbai-2027",
+    title: "Intralogistics & Warehousing Expo Mumbai 2027",
+    description:
+      "Material handling and warehouse solutions expo for Western India's logistics corridor.",
+    category: "logistics",
+    startDate: "2027-05-13",
+    endDate: "2027-05-15",
+    venue: "Bombay Exhibition Centre",
+    city: "Mumbai",
+    area: "Goregaon",
+    url: "https://iwexpo.in/mumbai/",
+    organizer: "FME Media / IW Expo",
+    sourceId: "iw-expo",
+    tags: ["intralogistics", "warehousing", "material-handling", "automation"],
+    whyRelevant:
+      "Western India warehouse and MH buyers — complementary to LogiMAT for Mumbai coverage.",
+    audience: "Warehouse operators, MH OEMs, logistics managers",
+  },
+  {
+    id: "india-cold-chain-2027",
+    title: "India Cold Chain Show 2027",
+    description:
+      "Dedicated cold storage, reefer transport and temperature-controlled logistics exhibition.",
+    category: "logistics",
+    startDate: "2027-12-16",
+    endDate: "2027-12-18",
+    venue: "Bombay Exhibition Centre",
+    city: "Mumbai",
+    url: "https://www.indiawlshow.com/en-gb/indiacoldchain.html",
+    organizer: "India Cold Chain / IWS circuit",
+    sourceId: "india-cold-chain",
+    tags: ["cold-chain", "reefer", "storage", "food-logistics", "IoT"],
+    whyRelevant:
+      "Cold-chain operators sit between food brands and logistics — strong Darveo angle for monitoring and ops agents.",
+    audience: "Cold storage owners, reefer logistics, food & pharma shippers",
+  },
+  {
+    id: "anuga-select-india-2027",
+    title: "Anuga Select India 2027",
+    subtitle: "Formerly Annapoorna World of Food",
+    description:
+      "Premium international F&B B2B marketplace concurrent with Anuga FoodTec India — manufacturers, distributors and HoReCa buyers.",
+    category: "food-distribution",
+    startDate: "2027-11-26",
+    endDate: "2027-11-28",
+    venue: "Bombay Exhibition Centre (NESCO)",
+    city: "Mumbai",
+    area: "Goregaon East",
+    url: "https://anuga-india.com/",
+    organizer: "Koelnmesse",
+    sourceId: "annapoorna",
+    tags: ["food", "beverage", "distributors", "HoReCa", "export"],
+    whyRelevant:
+      "Highest-signal annual F&B trade platform in Mumbai after AAHAR — distributors and brand owners in one place.",
+    audience: "F&B manufacturers, distributors, retail and food-service buyers",
+  },
+  {
+    id: "world-food-india-2027",
+    title: "World Food India 2027",
+    description:
+      "Ministry of Food Processing Industries flagship — global investors, processors and food-value-chain partners.",
+    category: "food-distribution",
+    startDate: "2027-09-27",
+    endDate: "2027-09-30",
+    venue: "Bharat Mandapam",
+    city: "New Delhi",
+    area: "Pragati Maidan",
+    url: "https://www.mofpi.gov.in/world-food-india",
+    organizer: "MoFPI",
+    sourceId: "world-food-india",
+    tags: ["food-processing", "investment", "policy", "distributors", "enterprise"],
+    whyRelevant:
+      "Policy + processor density — useful for enterprise Darveo conversations across food value chains.",
+    audience: "Food processors, investors, institutional and policy stakeholders",
+  },
+  {
+    id: "refcold-india-2026",
+    title: "REFCOLD India 2026",
+    description:
+      "South Asia refrigeration and cold-chain exhibition covering food, pharma, dairy and reefer transport.",
+    category: "logistics",
+    startDate: "2026-11-19",
+    endDate: "2026-11-21",
+    venue: "Agriculture College Ground",
+    city: "Pune",
+    url: "https://www.refcold.in/",
+    organizer: "REFCOLD India",
+    sourceId: "refcold",
+    tags: ["cold-chain", "refrigeration", "food-logistics", "pharma"],
+    whyRelevant:
+      "Cold-chain and refrigeration buyers overlapping food distribution — watch next edition for Darveo BD.",
+    audience: "Cold-chain operators, refrigeration OEMs, food & pharma logistics",
+    isPast: true,
+  },
+  {
+    id: "indusfood-bengaluru-2026",
+    title: "Indusfood Bengaluru 2026",
+    description:
+      "South India's focused F&B trade platform connecting brands with retail chains, e-commerce and distributors.",
+    category: "food-distribution",
+    startDate: "2026-11-25",
+    endDate: "2026-11-27",
+    venue: "Bangalore International Exhibition Centre (BIEC)",
+    city: "Bengaluru",
+    url: "https://bengaluru.indusfood.co.in/",
+    organizer: "TPCI / Indusfood",
+    sourceId: "indusfood",
+    tags: ["food", "retail", "distributors", "e-commerce", "HoReCa"],
+    whyRelevant:
+      "South India distributor and retail buyer density — mark the next Bengaluru edition on the calendar.",
+    audience: "F&B brands, supermarket buyers, distributors, HoReCa",
+    isPast: true,
+  },
+  {
+    id: "kolkata-foodtech-2026",
+    title: "International Kolkata Foodtech 2026",
+    description:
+      "Eastern India's major B2B food, bakery, dairy and hospitality exhibition with processors and channel partners.",
+    category: "food-distribution",
+    startDate: "2026-08-21",
+    endDate: "2026-08-23",
+    venue: "Biswa Bangla Mela Prangan",
+    city: "Kolkata",
+    area: "Science City / Tangra",
+    url: "https://www.tradeindia.com/tradeshows/152215/23rd-international-kolkata-foodtech-2026.html",
+    organizer: "N K Kapur & Co",
+    sourceId: "kolkata-foodtech",
+    tags: ["food", "bakery", "dairy", "hospitality", "eastern-india"],
+    whyRelevant:
+      "Best annual East India F&B networking surface — track the 2027 edition for Kolkata distributor outreach.",
+    audience: "Food processors, bakery/dairy brands, HoReCa and eastern distributors",
+    isPast: true,
+  },
+  {
+    id: "india-warehousing-show-2026",
+    title: "India Warehousing Show 2026",
+    description:
+      "Warehousing, logistics and material-handling expo at Yashobhoomi — previous edition before IWS 2027.",
+    category: "logistics",
+    startDate: "2026-06-25",
+    endDate: "2026-06-27",
+    venue: "Yashobhoomi (IICC), Dwarka",
+    city: "New Delhi",
+    area: "Dwarka",
+    url: "https://www.indiawarehousingshow.com/",
+    organizer: "India Warehousing Show",
+    sourceId: "iws",
+    tags: ["warehousing", "logistics", "material-handling", "supply-chain"],
+    whyRelevant:
+      "Missed this edition — use contacts and follow-ups toward IWS 2027 for warehouse-operator BD.",
+    audience: "Warehouse owners, 3PLs, logistics tech vendors",
+    isPast: true,
+  },
+  {
+    id: "logimat-india-2026",
+    title: "LogiMAT India 2026",
+    description:
+      "Third edition of LogiMAT India covering intralogistics, warehousing automation and multimodal logistics.",
+    category: "logistics",
+    startDate: "2026-02-05",
+    endDate: "2026-02-07",
+    venue: "Bombay Exhibition Centre",
+    city: "Mumbai",
+    area: "Goregaon",
+    url: "https://www.logimat.in/",
+    organizer: "LogiMAT India",
+    sourceId: "logimat",
+    tags: ["warehousing", "automation", "intralogistics", "supply-chain"],
+    whyRelevant:
+      "Past edition reference — next stop is LogiMAT India 2027 for Mumbai logistics buyers.",
+    audience: "Warehouse operators, 3PLs, MH and automation vendors",
+    isPast: true,
+  },
+  {
+    id: "iwls-mumbai-2026",
+    title: "India Warehousing & Logistics Show 2026",
+    description:
+      "Reed/RX warehousing and logistics exhibition at Bombay Exhibition Centre for Western India supply-chain buyers.",
+    category: "logistics",
+    startDate: "2026-10-22",
+    endDate: "2026-10-24",
+    venue: "Bombay Exhibition Centre (NESCO)",
+    city: "Mumbai",
+    area: "Goregaon",
+    url: "https://www.rxglobal.com/",
+    organizer: "RX / Reed Exhibitions",
+    sourceId: "rx-logistics",
+    tags: ["warehousing", "logistics", "supply-chain", "B2B"],
+    whyRelevant:
+      "Large Mumbai logistics surface — watch RX calendars for the next Western India edition.",
+    audience: "Warehouse and logistics operators, supply-chain managers",
+    isPast: true,
+  },
+  {
+    id: "fi-india-2026",
+    title: "Fi India 2026 — Food Ingredients India",
+    description:
+      "Ingredients, flavours and formulation suppliers meeting F&B manufacturers and product developers.",
+    category: "food-distribution",
+    startDate: "2026-08-26",
+    endDate: "2026-08-28",
+    venue: "Bombay Exhibition Centre",
+    city: "Mumbai",
+    url: "https://www.figlobal.com/india/",
+    organizer: "Informa Markets / Fi Global",
+    sourceId: "fi-india",
+    tags: ["ingredients", "flavours", "food-manufacturing", "R&D"],
+    whyRelevant:
+      "Upstream of distribution — manufacturers here often need ops and demand agents as they scale.",
+    audience: "Ingredient suppliers, F&B R&D and manufacturing teams",
+    isPast: true,
+  },
 ];
 
 export const CATEGORY_LABELS: Record<NcrEvent["category"], string> = {
@@ -296,6 +646,8 @@ export const CATEGORY_LABELS: Record<NcrEvent["category"], string> = {
   "cxo-networking": "CXO Networking",
   "trade-expo": "Trade Expo",
   startup: "Startup Ecosystem",
+  logistics: "Logistics & Warehousing",
+  "food-distribution": "Food & Distribution",
 };
 
 export const CITY_OPTIONS = [
@@ -304,4 +656,8 @@ export const CITY_OPTIONS = [
   "Noida",
   "Greater Noida",
   "Delhi NCR",
+  "Mumbai",
+  "Pune",
+  "Bengaluru",
+  "Kolkata",
 ] as const;

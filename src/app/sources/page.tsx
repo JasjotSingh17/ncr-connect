@@ -22,13 +22,13 @@ export default function SourcesPage() {
             Build plan
           </p>
           <h1 className="font-display mt-2 text-3xl tracking-tight text-ink sm:text-4xl">
-            Where Delhi NCR event intel actually comes from
+            Where India B2B event intel actually comes from
           </h1>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            There is no single feed for the mix you care about — FOAID-style design
-            festivals, ET CPO-style CXO summits, and AI/startup rooms. The durable
-            approach is a curated core plus a few official calendars, then optional
-            city APIs for volume.
+            There is no single feed for the mix you care about — design festivals, CXO
+            summits, logistics expos, food-distribution fairs, and AI/startup rooms across
+            major cities. The durable approach is a curated core plus official venue and
+            organiser calendars.
           </p>
         </section>
 
@@ -37,7 +37,7 @@ export default function SourcesPage() {
             {
               icon: ShieldCheck,
               title: "Layer 1 — Official calendars",
-              body: "FOAID, ITPO Bharat Mandapam, IICC Yashobhoomi, TiEcon, ET B2B, IHGF, Nasscom. Highest trust for B2B dates.",
+              body: "FOAID, ITPO, AAHAR, LogiMAT, India Warehousing Show, IndusFood, Annapoorna/Anuga, BIEC & NESCO calendars. Highest trust for B2B dates.",
             },
             {
               icon: Layers3,
@@ -47,7 +47,7 @@ export default function SourcesPage() {
             {
               icon: Plug,
               title: "Layer 3 — Live API",
-              body: "delhi2go offers a paid JSON API. Wire DELHI2GO_API_KEY to merge filtered city listings into /api/events.",
+              body: "Optional city APIs (e.g. delhi2go) can add volume later. Curated logistics and food calendars stay the primary signal.",
             },
           ].map((item, i) => {
             const Icon = item.icon;

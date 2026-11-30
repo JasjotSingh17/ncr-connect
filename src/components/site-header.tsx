@@ -15,7 +15,7 @@ export function SiteHeader({ active }: { active: "dashboard" | "sources" }) {
               NCR Radar
             </span>
             <span className="mt-1 block text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-              Delhi events for Darveo
+              India B2B events for Darveo
             </span>
           </span>
         </Link>

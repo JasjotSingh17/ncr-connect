@@ -14,15 +14,16 @@ export default function HomePage() {
           <div className="relative grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
             <div className="animate-rise space-y-4">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-saffron">
-                Delhi NCR · networking radar
+                India · B2B networking radar
               </p>
               <h1 className="font-display text-3xl leading-[1.1] tracking-tight sm:text-4xl lg:text-[2.75rem]">
                 Know which rooms to walk into — before the week fills up.
               </h1>
               <p className="max-w-xl text-sm leading-relaxed text-paper/75 sm:text-base">
-                Track furniture & design festivals like FOAID, CXO summits like ET CPO,
-                trade expos at Bharat Mandapam / Yashobhoomi, and AI-startup mixers —
-                then mark Going / Interested so nothing relevant to Darveo slips by.
+                Track design festivals, CXO summits, logistics & warehousing expos, food
+                distributor fairs, and AI-startup rooms across Delhi NCR, Mumbai, Pune,
+                Bengaluru and Kolkata — then mark Going / Interested so Darveo BD stays
+                ahead.
               </p>
             </div>
             <div className="animate-rise-delay-1 rounded-2xl border border-paper/15 bg-paper/5 p-4 backdrop-blur-sm">
@@ -30,8 +31,8 @@ export default function HomePage() {
                 How data gets in
               </p>
               <p className="mt-2 text-sm leading-relaxed text-paper/80">
-                Today: curated official calendars (FOAID, ITPO, TiEcon, ET B2B). Next:
-                live city APIs and chapter feeds — full playbook on Data sources.
+                Today: curated official calendars (ITPO, LogiMAT, AAHAR, IndusFood,
+                venue calendars). Full playbook on Data sources.
               </p>
               <Link
                 href="/sources"

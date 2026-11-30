@@ -74,6 +74,7 @@ const DARVEO_TAGS = new Set([
 export function scoresDarveoFit(event: NcrEvent): boolean {
   if (event.category === "ai-tech" || event.category === "cxo-networking") return true;
   if (event.category === "startup") return true;
+  if (event.category === "logistics" || event.category === "food-distribution") return true;
   return event.tags.some((t) => DARVEO_TAGS.has(t));
 }
 
