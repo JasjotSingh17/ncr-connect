@@ -15,9 +15,6 @@ import type { InterestStatus, NcrEvent } from "@/lib/types";
 
 interface ApiPayload {
   events: NcrEvent[];
-  liveNote: string;
-  sampleData: boolean;
-  liveFeed: "off" | "ok" | "error";
 }
 
 const DEFAULT_FILTERS: FiltersState = {
@@ -33,9 +30,6 @@ export function DashboardClient() {
   const [filters, setFilters] = useState<FiltersState>(DEFAULT_FILTERS);
   const [interest, setInterest] = useState<InterestMap>({});
   const [events, setEvents] = useState<NcrEvent[]>([]);
-  const [meta, setMeta] = useState<Pick<ApiPayload, "liveNote" | "sampleData" | "liveFeed"> | null>(
-    null
-  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -54,11 +48,6 @@ export function DashboardClient() {
         const data = (await res.json()) as ApiPayload;
         if (cancelled) return;
         setEvents(data.events);
-        setMeta({
-          liveNote: data.liveNote,
-          sampleData: data.sampleData,
-          liveFeed: data.liveFeed,
-        });
       } catch (e) {
         if (!cancelled) {
           setError(e instanceof Error ? e.message : "Failed to load");
@@ -87,25 +76,6 @@ export function DashboardClient() {
   return (
     <div className="space-y-6">
       <StatsRow {...stats} />
-
-      {meta && (
-        <div
-          className={`animate-rise-delay-1 rounded-xl border px-4 py-3 text-sm ${
-            meta.liveFeed === "ok"
-              ? "border-teal/30 bg-teal/10 text-teal"
-              : "border-saffron/25 bg-saffron/10 text-ink"
-          }`}
-        >
-          {meta.sampleData ? (
-            <>
-              <strong className="font-semibold">Sample + curated data.</strong>{" "}
-              {meta.liveNote}
-            </>
-          ) : (
-            meta.liveNote
-          )}
-        </div>
-      )}
 
       <FiltersBar value={filters} onChange={setFilters} />
 
