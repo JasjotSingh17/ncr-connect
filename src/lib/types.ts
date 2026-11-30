@@ -5,7 +5,11 @@ export type EventCategory =
   | "trade-expo"
   | "startup"
   | "logistics"
-  | "food-distribution";
+  | "food-distribution"
+  | "agri-supply-chain"
+  | "auto-aftermarket"
+  | "textile-apparel"
+  | "packaging-print";
 
 export type EventCity =
   | "New Delhi"

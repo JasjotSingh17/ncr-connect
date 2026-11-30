@@ -75,6 +75,14 @@ export function scoresDarveoFit(event: NcrEvent): boolean {
   if (event.category === "ai-tech" || event.category === "cxo-networking") return true;
   if (event.category === "startup") return true;
   if (event.category === "logistics" || event.category === "food-distribution") return true;
+  if (
+    event.category === "agri-supply-chain" ||
+    event.category === "auto-aftermarket" ||
+    event.category === "textile-apparel" ||
+    event.category === "packaging-print"
+  ) {
+    return true;
+  }
   return event.tags.some((t) => DARVEO_TAGS.has(t));
 }
 
