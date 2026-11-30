@@ -9,7 +9,8 @@ export type EventCategory =
   | "agri-supply-chain"
   | "auto-aftermarket"
   | "textile-apparel"
-  | "packaging-print";
+  | "packaging-print"
+  | "d2c-brand";
 
 export type EventCity =
   | "New Delhi"

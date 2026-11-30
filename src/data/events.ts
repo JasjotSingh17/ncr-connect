@@ -1275,6 +1275,179 @@ export const CURATED_EVENTS: NcrEvent[] = [
     audience: "Packaging machinery buyers, converters, processors",
     isPast: true,
   },
+
+  // —— D2C & brand commerce (publisher / LinkedIn discovery) ——
+  {
+    id: "storyboard18-genz-delhi-2026",
+    title: "Storyboard18 Global GenZ Summit — Delhi",
+    subtitle: "The new age of Influence",
+    description:
+      "Brand, creator and marketing summit on how Gen Z reshapes influence, culture and consumer commerce — Edition 02 in Delhi-NCR.",
+    category: "d2c-brand",
+    startDate: "2026-11-30",
+    endDate: "2026-11-30",
+    venue: "Delhi-NCR (see Storyboard18 registration)",
+    city: "New Delhi",
+    url: "https://www.storyboard18.com/global-genz-summit/delhi",
+    organizer: "Storyboard18",
+    sourceId: "storyboard18",
+    tags: ["D2C", "GenZ", "marketing", "creators", "brands", "networking"],
+    whyRelevant:
+      "CMOs, founders and consumer brands in one room — Darveo fit for support, catalog and growth-ops agents.",
+    audience: "Brand leaders, marketers, creators, founders, agencies",
+  },
+  {
+    id: "storyboard18-genz-bengaluru-2026",
+    title: "Storyboard18 Global GenZ Summit — Bengaluru",
+    description:
+      "Bengaluru edition of Storyboard18's GenZ summit — brands, creators and marketers on youth culture and commerce.",
+    category: "d2c-brand",
+    startDate: "2026-12-18",
+    endDate: "2026-12-18",
+    venue: "Bengaluru (see Storyboard18 registration)",
+    city: "Bengaluru",
+    url: "https://www.storyboard18.com/special-coverage/storyboard18-global-genz-summit-heads-to-delhi-on-november-30-ws-l-115002.htm",
+    organizer: "Storyboard18",
+    sourceId: "storyboard18",
+    tags: ["D2C", "GenZ", "marketing", "creators", "brands"],
+    whyRelevant:
+      "South India brand/creator density — good for D2C operator and CMO intros outside tech-only summits.",
+    audience: "Brand leaders, creators, marketers, founders",
+  },
+  {
+    id: "storyboard18-genz-mumbai-2026",
+    title: "Storyboard18 Global GenZ Summit — Mumbai",
+    subtitle: "The Future of Relevance",
+    description:
+      "Inaugural Mumbai edition convening marketers, creators, platforms and cultural voices around Gen Z brand building.",
+    category: "d2c-brand",
+    startDate: "2026-09-02",
+    endDate: "2026-09-02",
+    venue: "Mumbai",
+    city: "Mumbai",
+    url: "https://www.storyboard18.com/special-coverage/storyboard18-to-host-inaugural-gen-z-summit-in-mumbai-on-september-2-103710.htm",
+    organizer: "Storyboard18",
+    sourceId: "storyboard18",
+    tags: ["D2C", "GenZ", "marketing", "creators", "brands"],
+    whyRelevant:
+      "Past flagship — use contacts and watch Storyboard18 for the next Mumbai brand/creator day.",
+    audience: "CMOs, founders, creators, platform and media leaders",
+    isPast: true,
+  },
+  {
+    id: "iamai-ids-2027",
+    title: "IAMAI India Digital Summit 2027",
+    description:
+      "Flagship IAMAI digital-economy summit — internet, mobile, AI and digital commerce policy and industry leaders.",
+    category: "d2c-brand",
+    startDate: "2027-02-11",
+    endDate: "2027-02-12",
+    venue: "Leela Bharatiya City",
+    city: "Bengaluru",
+    url: "https://www.iamai.in/events/india-digital-summit",
+    organizer: "IAMAI",
+    sourceId: "iamai",
+    tags: ["digital", "ecom", "D2C", "AI", "policy", "networking"],
+    whyRelevant:
+      "Digital commerce and platform leaders — adjacent buyers for D2C ops and AI agent adoption.",
+    audience: "Digital businesses, platforms, policymakers, startups",
+  },
+  {
+    id: "et-brand-world-2027",
+    title: "ET Brand World Summit 2027",
+    description:
+      "Economic Times brand-leadership summit for CMOs and marketers on scale, precision marketing and AI in brand building.",
+    category: "d2c-brand",
+    startDate: "2027-07-01",
+    endDate: "2027-07-01",
+    venue: "Mumbai",
+    city: "Mumbai",
+    url: "https://brandequity.economictimes.indiatimes.com/events",
+    organizer: "ET Brand Equity",
+    sourceId: "et-brand-equity",
+    tags: ["brands", "CMO", "marketing", "AI", "D2C"],
+    whyRelevant:
+      "High-signal CMO room — consumer brands that need agentic workflows behind the brand story.",
+    audience: "Brand leaders, CMOs, marketers",
+    cost: "Paid registration",
+  },
+  {
+    id: "inc42-d2c-retail-2027",
+    title: "Inc42 D2C & Retail Summit 2027",
+    description:
+      "Invite-only D2C and modern retail founders summit on AI, q-commerce and omnichannel growth (exact mid-July dates TBA).",
+    category: "d2c-brand",
+    startDate: "2027-07-15",
+    endDate: "2027-07-15",
+    venue: "Gurugram (venue TBA)",
+    city: "Gurugram",
+    url: "https://thed2csummit.co/",
+    organizer: "Inc42",
+    sourceId: "inc42-d2c",
+    tags: ["D2C", "retail", "founders", "AI", "q-commerce"],
+    whyRelevant:
+      "Pure D2C founder density — highest-intent room for Darveo outreach into consumer-brand ops.",
+    audience: "D2C founders, retail CXOs, investors, enablers",
+    cost: "Invite-only / waitlist",
+  },
+  {
+    id: "girs-2027",
+    title: "Great India Retail Summit 2027",
+    description:
+      "ET Retail summit covering D2C brands, modern retail, mall partnerships and pitch stages for omnichannel brands.",
+    category: "d2c-brand",
+    startDate: "2027-03-04",
+    endDate: "2027-03-05",
+    venue: "Jio World Convention Centre",
+    city: "Mumbai",
+    area: "BKC",
+    url: "https://retail.economictimes.indiatimes.com/great-india-retail-summit",
+    organizer: "ET Retail",
+    sourceId: "et-retail",
+    tags: ["retail", "D2C", "omnichannel", "brands", "networking"],
+    whyRelevant:
+      "Retail + D2C leaders in one venue — ops and customer-experience automation conversations travel well here.",
+    audience: "Retailers, D2C brands, mall leaders, solution partners",
+  },
+  {
+    id: "rai-rls-2027",
+    title: "Retail Leadership Summit 2027",
+    description:
+      "Retailers Association of India leadership summit on growth, stores, digital commerce and retail technology.",
+    category: "d2c-brand",
+    startDate: "2027-02-18",
+    endDate: "2027-02-19",
+    venue: "Jio World Convention Centre",
+    city: "Mumbai",
+    area: "BKC",
+    url: "https://www.rls.net.in/",
+    organizer: "Retailers Association of India (RAI)",
+    sourceId: "rai-rls",
+    tags: ["retail", "omnichannel", "CXO", "D2C", "supply-chain"],
+    whyRelevant:
+      "Retail CXOs deciding tech and ops stacks — strong adjacency for agentic commerce workflows.",
+    audience: "Retail business leaders, tech partners, industry specialists",
+  },
+  {
+    id: "et-brand-leadership-circle-blr-2026",
+    title: "ET Brand Leadership Circle — Bengaluru",
+    subtitle: "The AI Mirror",
+    description:
+      "Closed-door ET Brand Equity evening for senior marketing and brand leaders on AI-powered brand operations.",
+    category: "d2c-brand",
+    startDate: "2026-11-20",
+    endDate: "2026-11-20",
+    venue: "Bengaluru",
+    city: "Bengaluru",
+    url: "https://brandequity.economictimes.indiatimes.com/events",
+    organizer: "ET Brand Equity",
+    sourceId: "et-brand-equity",
+    tags: ["brands", "CMO", "AI", "marketing", "networking"],
+    whyRelevant:
+      "Intimate CMO room — follow ET Brand Equity calendar for the next city circle.",
+    audience: "Senior marketing, brand and communications leaders",
+    isPast: true,
+  },
 ];
 
 export const CATEGORY_LABELS: Record<NcrEvent["category"], string> = {
@@ -1289,6 +1462,7 @@ export const CATEGORY_LABELS: Record<NcrEvent["category"], string> = {
   "auto-aftermarket": "Auto Aftermarket",
   "textile-apparel": "Textile & Apparel",
   "packaging-print": "Packaging & Print",
+  "d2c-brand": "D2C & Brand Commerce",
 };
 
 export const CITY_OPTIONS = [

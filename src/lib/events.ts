@@ -79,7 +79,8 @@ export function scoresDarveoFit(event: NcrEvent): boolean {
     event.category === "agri-supply-chain" ||
     event.category === "auto-aftermarket" ||
     event.category === "textile-apparel" ||
-    event.category === "packaging-print"
+    event.category === "packaging-print" ||
+    event.category === "d2c-brand"
   ) {
     return true;
   }
