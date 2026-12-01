@@ -151,6 +151,8 @@ export function DashboardClient() {
       <FiltersBar
         value={filters}
         onChange={setFilters}
+        events={events}
+        interest={interest}
         onCsvFile={onCsvFile}
         csvStatus={csvStatus}
         onClearLocalImports={onClearLocalImports}

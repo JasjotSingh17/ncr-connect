@@ -20,8 +20,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CATEGORY_LABELS, CITY_OPTIONS } from "@/data/events";
-import { parseLocalDate, startOfToday, toIsoDate } from "@/lib/events";
-import type { EventCategory, EventCity, InterestStatus } from "@/lib/types";
+import {
+  filterEvents,
+  parseLocalDate,
+  startOfToday,
+  toIsoDate,
+} from "@/lib/events";
+import type { InterestMap } from "@/lib/interest";
+import type { EventCategory, EventCity, InterestStatus, NcrEvent } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export interface FiltersState {
@@ -46,10 +52,20 @@ export interface CsvImportStatus {
 interface FiltersBarProps {
   value: FiltersState;
   onChange: (next: FiltersState) => void;
+  events?: NcrEvent[];
+  interest?: InterestMap;
   onCsvFile?: (file: File) => void;
   csvStatus?: CsvImportStatus | null;
   onClearLocalImports?: () => void;
   csvBusy?: boolean;
+}
+
+function rangeFromFilters(dateFrom?: string, dateTo?: string): DateRange | undefined {
+  if (!dateFrom && !dateTo) return undefined;
+  return {
+    from: dateFrom ? parseLocalDate(dateFrom) : undefined,
+    to: dateTo ? parseLocalDate(dateTo) : undefined,
+  };
 }
 
 function formatRangeLabel(dateFrom?: string, dateTo?: string): string {
@@ -71,6 +87,8 @@ function formatRangeLabel(dateFrom?: string, dateTo?: string): string {
 export function FiltersBar({
   value,
   onChange,
+  events = [],
+  interest = {},
   onCsvFile,
   csvStatus,
   onClearLocalImports,
@@ -80,31 +98,49 @@ export function FiltersBar({
     onChange({ ...value, [key]: v });
 
   const [open, setOpen] = useState(false);
+  const [draftRange, setDraftRange] = useState<DateRange | undefined>(() =>
+    rangeFromFilters(value.dateFrom, value.dateTo)
+  );
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const selectedRange = useMemo<DateRange | undefined>(() => {
-    if (!value.dateFrom && !value.dateTo) return undefined;
-    return {
-      from: value.dateFrom ? parseLocalDate(value.dateFrom) : undefined,
-      to: value.dateTo ? parseLocalDate(value.dateTo) : undefined,
-    };
-  }, [value.dateFrom, value.dateTo]);
+  const draftFrom = draftRange?.from ? toIsoDate(draftRange.from) : undefined;
+  const draftTo = draftRange?.to ? toIsoDate(draftRange.to) : undefined;
 
-  const isDefaultRange =
-    value.dateFrom === defaultDateFrom() && value.dateTo === undefined;
+  const draftEventCount = useMemo(
+    () =>
+      filterEvents(
+        events,
+        { ...value, dateFrom: draftFrom, dateTo: draftTo },
+        interest
+      ).length,
+    [events, value, draftFrom, draftTo, interest]
+  );
 
-  const onRangeSelect = (range: DateRange | undefined) => {
+  const isDraftDefault =
+    draftFrom === defaultDateFrom() && draftTo === undefined;
+
+  const handleOpenChange = (next: boolean) => {
+    if (next) {
+      setDraftRange(rangeFromFilters(value.dateFrom, value.dateTo));
+    }
+    setOpen(next);
+  };
+
+  const applyDone = () => {
     onChange({
       ...value,
-      dateFrom: range?.from ? toIsoDate(range.from) : undefined,
-      dateTo: range?.to ? toIsoDate(range.to) : undefined,
+      dateFrom: draftFrom,
+      dateTo: draftTo,
     });
+    setOpen(false);
   };
 
   const clearToDefault = () => {
+    const from = defaultDateFrom();
+    setDraftRange({ from: parseLocalDate(from), to: undefined });
     onChange({
       ...value,
-      dateFrom: defaultDateFrom(),
+      dateFrom: from,
       dateTo: undefined,
     });
     setOpen(false);
@@ -158,7 +194,7 @@ export function FiltersBar({
           </SelectContent>
         </Select>
 
-        <Popover open={open} onOpenChange={setOpen}>
+        <Popover open={open} onOpenChange={handleOpenChange}>
           <PopoverTrigger asChild>
             <Button
               variant="outline"
@@ -178,25 +214,40 @@ export function FiltersBar({
             <Calendar
               mode="range"
               numberOfMonths={1}
-              defaultMonth={selectedRange?.from ?? startOfToday()}
-              selected={selectedRange}
-              onSelect={onRangeSelect}
+              defaultMonth={draftRange?.from ?? startOfToday()}
+              selected={draftRange}
+              onSelect={setDraftRange}
             />
             <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-2">
-              <p className="text-xs text-muted-foreground">
-                Click start, then end date
-              </p>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="h-7 gap-1 px-2 text-xs"
-                onClick={clearToDefault}
-                disabled={isDefaultRange}
-              >
-                <X className="h-3 w-3" />
-                Reset
-              </Button>
+              <div className="min-w-0">
+                <p className="text-xs text-muted-foreground">
+                  Click start, then end date
+                </p>
+                <p className="text-xs font-medium text-foreground">
+                  {draftEventCount} {draftEventCount === 1 ? "event" : "events"}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="h-7 gap-1 px-2 text-xs"
+                  onClick={clearToDefault}
+                  disabled={isDraftDefault}
+                >
+                  <X className="h-3 w-3" />
+                  Reset
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  className="h-7 px-3 text-xs"
+                  onClick={applyDone}
+                >
+                  Done
+                </Button>
+              </div>
             </div>
           </PopoverContent>
         </Popover>
