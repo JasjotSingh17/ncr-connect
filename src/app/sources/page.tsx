@@ -47,8 +47,8 @@ export default function SourcesPage() {
             },
             {
               icon: Plug,
-              title: "Layer 3 — Free live APIs",
-              body: "IndianEvents.org and Tradefest auto-pull into /api/events (no paid key). Optional delhi2go still works if you add a key. Curated calendars stay the high-trust spine.",
+              title: "Layer 3 — Live APIs + CSV",
+              body: "IndianEvents + Tradefest auto-pull (free). Upload Meta AI CSVs on the dashboard (deduped). Drop shared CSVs in src/data/imports/ for teammate-visible deploys.",
             },
           ].map((item, i) => {
             const Icon = item.icon;
@@ -87,7 +87,12 @@ export default function SourcesPage() {
               Optional: add DELHI2GO_API_KEY or a paid AllEvents key later for more volume.
             </li>
             <li>
-              <strong className="text-ink">4. Alerts.</strong> Email or Slack digest for
+              <strong className="text-ink">4. Meta AI CSV upload (done).</strong> Ask Meta
+              AI for the fixed-column CSV, then use Upload CSV on the dashboard. Duplicates
+              of curated/live events are skipped automatically.
+            </li>
+            <li>
+              <strong className="text-ink">5. Alerts.</strong> Email or Slack digest for
               “happening this week” + new Darveo-fit tags once the feed is stable.
             </li>
           </ol>

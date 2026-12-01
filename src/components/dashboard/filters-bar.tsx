@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { CalendarIcon, Search, X } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { CalendarIcon, Search, Upload, X } from "lucide-react";
 import type { DateRange } from "react-day-picker";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
@@ -38,9 +38,18 @@ export function defaultDateFrom(): string {
   return toIsoDate(startOfToday());
 }
 
+export interface CsvImportStatus {
+  message: string;
+  localCount: number;
+}
+
 interface FiltersBarProps {
   value: FiltersState;
   onChange: (next: FiltersState) => void;
+  onCsvFile?: (file: File) => void;
+  csvStatus?: CsvImportStatus | null;
+  onClearLocalImports?: () => void;
+  csvBusy?: boolean;
 }
 
 function formatRangeLabel(dateFrom?: string, dateTo?: string): string {
@@ -59,11 +68,19 @@ function formatRangeLabel(dateFrom?: string, dateTo?: string): string {
   return `${format(from, "d MMM")} – ${format(to, "d MMM yyyy")}`;
 }
 
-export function FiltersBar({ value, onChange }: FiltersBarProps) {
+export function FiltersBar({
+  value,
+  onChange,
+  onCsvFile,
+  csvStatus,
+  onClearLocalImports,
+  csvBusy,
+}: FiltersBarProps) {
   const set = <K extends keyof FiltersState>(key: K, v: FiltersState[K]) =>
     onChange({ ...value, [key]: v });
 
   const [open, setOpen] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   const selectedRange = useMemo<DateRange | undefined>(() => {
     if (!value.dateFrom && !value.dateTo) return undefined;
@@ -201,15 +218,60 @@ export function FiltersBar({ value, onChange }: FiltersBarProps) {
         </Select>
       </div>
 
-      <label className="mt-3 flex cursor-pointer items-center gap-2 text-sm text-foreground/85">
-        <input
-          type="checkbox"
-          className="h-4 w-4 rounded border-border accent-[hsl(var(--teal))]"
-          checked={value.darveoFitOnly}
-          onChange={(e) => set("darveoFitOnly", e.target.checked)}
-        />
-        Show only events tagged as a strong Darveo / AI-agentic networking fit
-      </label>
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground/85">
+          <input
+            type="checkbox"
+            className="h-4 w-4 rounded border-border accent-[hsl(var(--teal))]"
+            checked={value.darveoFitOnly}
+            onChange={(e) => set("darveoFitOnly", e.target.checked)}
+          />
+          Show only events tagged as a strong Darveo / AI-agentic networking fit
+        </label>
+
+        {onCsvFile && (
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              ref={fileRef}
+              type="file"
+              accept=".csv,text/csv"
+              className="hidden"
+              aria-label="Upload Meta AI CSV"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) onCsvFile(file);
+                e.target.value = "";
+              }}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-8 gap-1.5"
+              disabled={csvBusy}
+              onClick={() => fileRef.current?.click()}
+            >
+              <Upload className="h-3.5 w-3.5" />
+              Upload CSV
+            </Button>
+            {csvStatus && csvStatus.localCount > 0 && onClearLocalImports && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="h-8 text-xs"
+                onClick={onClearLocalImports}
+              >
+                Clear browser imports
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {csvStatus?.message && (
+        <p className="mt-2 text-xs text-muted-foreground">{csvStatus.message}</p>
+      )}
     </div>
   );
 }

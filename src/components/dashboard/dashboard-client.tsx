@@ -6,9 +6,17 @@ import { EventCard } from "@/components/dashboard/event-card";
 import {
   FiltersBar,
   defaultDateFrom,
+  type CsvImportStatus,
   type FiltersState,
 } from "@/components/dashboard/filters-bar";
 import { StatsRow } from "@/components/dashboard/stats-row";
+import { parseEventsCsv } from "@/lib/csv-import";
+import {
+  clearLocalCsvImports,
+  loadLocalCsvImports,
+  saveLocalCsvImports,
+} from "@/lib/csv-imports-local";
+import { partitionNewEvents, mergeUnique } from "@/lib/dedupe";
 import { filterEvents, getDashboardStats } from "@/lib/events";
 import {
   loadInterest,
@@ -36,12 +44,23 @@ function createDefaultFilters(): FiltersState {
 export function DashboardClient() {
   const [filters, setFilters] = useState<FiltersState>(createDefaultFilters);
   const [interest, setInterest] = useState<InterestMap>({});
-  const [events, setEvents] = useState<NcrEvent[]>([]);
+  const [apiEvents, setApiEvents] = useState<NcrEvent[]>([]);
+  const [localImports, setLocalImports] = useState<NcrEvent[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [csvBusy, setCsvBusy] = useState(false);
+  const [csvStatus, setCsvStatus] = useState<CsvImportStatus | null>(null);
 
   useEffect(() => {
     setInterest(loadInterest());
+    const local = loadLocalCsvImports();
+    setLocalImports(local);
+    if (local.length > 0) {
+      setCsvStatus({
+        message: `${local.length} event(s) loaded from browser CSV imports`,
+        localCount: local.length,
+      });
+    }
   }, []);
 
   useEffect(() => {
@@ -54,7 +73,7 @@ export function DashboardClient() {
         if (!res.ok) throw new Error("Could not load events");
         const data = (await res.json()) as ApiPayload;
         if (cancelled) return;
-        setEvents(data.events);
+        setApiEvents(data.events);
       } catch (e) {
         if (!cancelled) {
           setError(e instanceof Error ? e.message : "Failed to load");
@@ -69,6 +88,11 @@ export function DashboardClient() {
     };
   }, []);
 
+  const events = useMemo(
+    () => mergeUnique(apiEvents, localImports),
+    [apiEvents, localImports]
+  );
+
   const visible = useMemo(
     () => filterEvents(events, filters, interest),
     [events, filters, interest]
@@ -80,11 +104,58 @@ export function DashboardClient() {
     setInterest((prev) => setInterestStatus(prev, eventId, status));
   };
 
+  const onCsvFile = async (file: File) => {
+    setCsvBusy(true);
+    try {
+      const text = await file.text();
+      const parsed = parseEventsCsv(text);
+      const { added, skippedDuplicates } = partitionNewEvents(events, parsed.events);
+      const nextLocal = mergeUnique(localImports, added);
+      setLocalImports(nextLocal);
+      saveLocalCsvImports(nextLocal);
+
+      const parts = [
+        `Imported ${added.length}`,
+        `Skipped ${skippedDuplicates.length} duplicate(s)`,
+      ];
+      if (parsed.skippedInvalid.length > 0) {
+        parts.push(`${parsed.skippedInvalid.length} invalid row(s)`);
+      }
+      setCsvStatus({
+        message: parts.join(" · "),
+        localCount: nextLocal.length,
+      });
+    } catch (e) {
+      setCsvStatus({
+        message: e instanceof Error ? e.message : "Could not read CSV",
+        localCount: localImports.length,
+      });
+    } finally {
+      setCsvBusy(false);
+    }
+  };
+
+  const onClearLocalImports = () => {
+    clearLocalCsvImports();
+    setLocalImports([]);
+    setCsvStatus({
+      message: "Cleared browser CSV imports",
+      localCount: 0,
+    });
+  };
+
   return (
     <div className="space-y-6">
       <StatsRow {...stats} />
 
-      <FiltersBar value={filters} onChange={setFilters} />
+      <FiltersBar
+        value={filters}
+        onChange={setFilters}
+        onCsvFile={onCsvFile}
+        csvStatus={csvStatus}
+        onClearLocalImports={onClearLocalImports}
+        csvBusy={csvBusy}
+      />
 
       {loading && (
         <div className="flex items-center justify-center gap-2 py-16 text-muted-foreground">
@@ -104,8 +175,8 @@ export function DashboardClient() {
         <div className="rounded-2xl border border-dashed border-border bg-card/60 px-6 py-14 text-center">
           <p className="font-display text-2xl text-ink">No events match</p>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-            Try clearing filters, widen the date range on the calendar, or open Data
-            sources to wire more feeds.
+            Try clearing filters, widen the date range on the calendar, upload a Meta AI
+            CSV, or open Data sources to wire more feeds.
           </p>
           <button
             type="button"

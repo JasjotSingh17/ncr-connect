@@ -1,4 +1,4 @@
-import type { EventCategory, EventCity, NcrEvent } from "@/lib/types";
+import type { EventCategory, EventCity } from "@/lib/types";
 import { toIsoDate, startOfToday } from "@/lib/events";
 
 const TARGET_CITY_ALIASES: Array<{ city: EventCity; patterns: RegExp[] }> = [
@@ -87,23 +87,7 @@ export function slugify(input: string): string {
     .slice(0, 80);
 }
 
-export function dedupeKey(event: Pick<NcrEvent, "url" | "title" | "startDate">): string {
-  const url = event.url.replace(/^https?:\/\//i, "").replace(/\/$/, "").toLowerCase();
-  const title = event.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  return `${url}::${title}::${event.startDate}`;
-}
-
-export function mergeUnique(base: NcrEvent[], incoming: NcrEvent[]): NcrEvent[] {
-  const seen = new Set(base.map(dedupeKey));
-  const out = [...base];
-  for (const event of incoming) {
-    const key = dedupeKey(event);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push(event);
-  }
-  return out;
-}
+export { mergeUnique, normalizeTitle, normalizeUrlKey, isDuplicateEvent } from "@/lib/dedupe";
 
 export function ensureHttpsFetchInit(): RequestInit {
   return {

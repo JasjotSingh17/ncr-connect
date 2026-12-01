@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { CURATED_EVENTS } from "@/data/events";
+import { loadCsvImportEvents } from "@/lib/csv-imports-server";
 import { fetchIndianEventsLive } from "@/lib/live-feeds/indianevents";
 import { fetchTradefestLive } from "@/lib/live-feeds/tradefest";
 import { mergeUnique } from "@/lib/live-feeds/shared";
@@ -8,14 +9,23 @@ import type { NcrEvent } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 /**
- * Curated B2B events plus free live pulls (IndianEvents.org, Tradefest).
- * Optional DELHI2GO_API_KEY still merges a filtered Delhi city feed.
+ * Curated B2B events plus CSV imports, free live pulls (IndianEvents, Tradefest),
+ * and optional DELHI2GO_API_KEY feed.
  */
 export async function GET() {
   let events: NcrEvent[] = [...CURATED_EVENTS];
   const notes: string[] = ["Curated B2B seed"];
   let anyLiveOk = false;
   let anyLiveError = false;
+
+  const csvImports = loadCsvImportEvents();
+  if (csvImports.events.length > 0) {
+    const before = events.length;
+    events = mergeUnique(events, csvImports.events);
+    notes.push(
+      `CSV imports +${events.length - before} from ${csvImports.files} file(s)`
+    );
+  }
 
   const [indian, tradefest] = await Promise.all([
     fetchIndianEventsLive(),
