@@ -3,7 +3,13 @@ import { CURATED_EVENTS } from "@/data/events";
 import { loadCsvImportEvents } from "@/lib/csv-imports-server";
 import { fetchIndianEventsLive } from "@/lib/live-feeds/indianevents";
 import { fetchTradefestLive } from "@/lib/live-feeds/tradefest";
-import { mergeUnique } from "@/lib/live-feeds/shared";
+import {
+  inferCategory,
+  looksLikeNoise,
+  mergeUnique,
+  resolveCity,
+} from "@/lib/live-feeds/shared";
+import { matchVenue } from "@/data/venues";
 import type { NcrEvent } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -55,7 +61,7 @@ export async function GET() {
     try {
       const from = new Date();
       const to = new Date();
-      to.setDate(to.getDate() + 45);
+      to.setDate(to.getDate() + 90);
       const fromStr = from.toISOString().slice(0, 10);
       const toStr = to.toISOString().slice(0, 10);
       const url = `https://delhi2go.in/api/v1/events?city=delhi&from=${fromStr}&to=${toStr}`;
@@ -80,38 +86,46 @@ export async function GET() {
       };
       const mapped = (data.events ?? [])
         .filter((e) => {
+          if (looksLikeNoise(e.name, e.category)) return false;
           const cat = (e.category ?? "").toLowerCase();
-          return (
+          const businessy =
             cat.includes("business") ||
             cat.includes("tech") ||
             cat.includes("startup") ||
             cat.includes("conference") ||
             cat.includes("workshop") ||
-            cat.includes("networking")
-          );
+            cat.includes("networking") ||
+            cat.includes("exhibition") ||
+            cat.includes("expo");
+          // Venue sweep: keep anything at a known NCR expo / summit venue
+          // (Pet Fed at NSIC, lifestyle fairs at Bharat Mandapam, ...).
+          return businessy || matchVenue([e.venue, e.area, e.name]) !== null;
         })
-        .slice(0, 40)
-        .map(
-          (e): NcrEvent => ({
+        .slice(0, 80)
+        .map((e): NcrEvent => {
+          const venue = matchVenue([e.venue, e.area, e.name]);
+          const city = venue?.city ?? resolveCity(e.venue, e.area) ?? "Delhi NCR";
+          return {
             id: `delhi2go-${e.slug ?? e.url}`,
             title: e.name,
             description: `${e.category ?? "Event"} listed via delhi2go in ${e.area ?? "Delhi NCR"}.`,
-            category: "startup",
+            category: inferCategory(e.name, e.category),
             startDate: e.date,
             endDate: e.end_date || e.date,
             startTime: e.time,
-            venue: e.venue || "Delhi NCR",
-            city: "Delhi NCR",
+            venue: e.venue || venue?.name || "Delhi NCR",
+            city,
             area: e.area,
             url: e.url,
             organizer: e.organiser || "delhi2go listing",
             sourceId: "delhi2go",
             tags: [e.category ?? "city-event", "live-feed"],
-            whyRelevant:
-              "Live city listing — open the page and judge fit for Darveo networking.",
+            whyRelevant: venue
+              ? `Picked up by the ${venue.name} venue sweep — check the exhibitor list for brands Darveo could sell to.`
+              : "Live city listing — open the page and judge fit for Darveo networking.",
             audience: "Varies by organiser",
-          })
-        );
+          };
+        });
       events = mergeUnique(events, mapped);
       notes.push(`delhi2go +${mapped.length}`);
       anyLiveOk = true;

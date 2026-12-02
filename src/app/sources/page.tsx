@@ -77,9 +77,13 @@ export default function SourcesPage() {
               Acetech, Automation Expo, INDEXPLUS.
             </li>
             <li>
-              <strong className="text-ink">2. Weekly official sync.</strong> Pull ITPO +
-              IICC calendars every Monday; add ET B2B / LinkedIn organiser posts for
-              invite-only CXO rooms.
+              <strong className="text-ink">2. Weekly venue sweep (done).</strong> The{" "}
+              <Link href="/venues" className="text-teal hover:underline">
+                Venues
+              </Link>{" "}
+              page lists the eight NCR venues with their calendars and Instagram / LinkedIn
+              searches. Live feeds also keep any listing held at those venues, B2B-looking
+              or not.
             </li>
             <li>
               <strong className="text-ink">3. Free live auto-pull (done).</strong>{" "}

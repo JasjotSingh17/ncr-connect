@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Radar } from "lucide-react";
 
-export function SiteHeader({ active }: { active: "dashboard" | "sources" }) {
+export function SiteHeader({ active }: { active: "dashboard" | "venues" | "sources" }) {
   return (
     <header className="border-b border-border/70 bg-card/70 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
@@ -29,6 +29,16 @@ export function SiteHeader({ active }: { active: "dashboard" | "sources" }) {
             }`}
           >
             Dashboard
+          </Link>
+          <Link
+            href="/venues"
+            className={`rounded-lg px-3 py-2 transition-colors ${
+              active === "venues"
+                ? "bg-ink text-paper"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
+            }`}
+          >
+            Venues
           </Link>
           <Link
             href="/sources"

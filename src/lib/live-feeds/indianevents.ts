@@ -1,3 +1,4 @@
+import { matchVenue } from "@/data/venues";
 import type { EventCategory, NcrEvent } from "@/lib/types";
 import {
   dateWindow,
@@ -56,6 +57,9 @@ function shouldKeep(item: IndianEventsItem): boolean {
   const topic = (item.topic ?? "").toLowerCase();
   if (topic.includes("business") || topic.includes("food")) return true;
 
+  // Anything at a known NCR expo / summit venue is worth a look, B2B or not.
+  if (matchVenue([item.place, item.title, item.description], city)) return true;
+
   // Arts / education feeds are noisy — require a B2B signal in the text.
   return hasB2bSignal(...texts);
 }
@@ -72,6 +76,7 @@ function mapItem(item: IndianEventsItem): NcrEvent | null {
   if (!url) return null;
 
   const texts = [item.title, item.description, item.topic];
+  const venue = matchVenue([item.place, item.title, item.description], city);
   const category = topicToCategory(item.topic, texts.filter(Boolean) as string[]);
 
   return {
@@ -84,7 +89,7 @@ function mapItem(item: IndianEventsItem): NcrEvent | null {
     startDate,
     endDate: startDate,
     startTime: item.time || undefined,
-    venue: item.city ? `${item.city}` : city,
+    venue: venue?.name ?? item.place ?? item.city ?? city,
     city,
     url,
     organizer: "IndianEvents.org listing",

@@ -1,3 +1,4 @@
+import { matchVenue } from "@/data/venues";
 import type { NcrEvent } from "@/lib/types";
 import {
   dateWindow,
@@ -56,6 +57,7 @@ function shouldKeep(item: TradefestItem, queryCity: string): boolean {
   if (!city) return false;
 
   if (item.is_b2b === true) return true;
+  if (matchVenue([item.name, item.description, item.main_description], city)) return true;
   if ((item.kind ?? "").toUpperCase().includes("TRADE")) {
     return hasB2bSignal(...texts) || item.is_b2c !== true;
   }
@@ -89,7 +91,8 @@ function mapItem(item: TradefestItem, queryCity: string): NcrEvent | null {
     category: inferCategory(...texts),
     startDate,
     endDate,
-    venue: city,
+    venue:
+      matchVenue([item.name, item.description, item.main_description], city)?.name ?? city,
     city,
     url,
     organizer: "Tradefest listing",

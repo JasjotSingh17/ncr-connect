@@ -1,13 +1,31 @@
 # NCR Radar
 
-Dashboard of **Delhi NCR networking events** — design/furniture festivals, CXO summits, trade expos, and AI/startup rooms — so people at **Darveo** (AI agentic solutions) can decide where to show up.
+Dashboard of **India B2B networking events** (Delhi NCR first, plus Mumbai, Pune, Bengaluru, Kolkata) — design festivals, CXO summits, trade expos, consumer brand festivals and AI/startup rooms — so people at **Darveo** (AI agentic solutions) can decide where to show up.
 
 ## What you get
 
-- Upcoming / past event list with filters (category, city, Darveo fit, interest)
+- Upcoming / past event list with filters (category, city, dates, Darveo fit, interest)
+- **Add event** form, CSV upload/download, and a **Venues** sweep page
 - Mark events **Interested / Going / Skip** (saved in the browser)
 - **Data sources** page explaining where listings come from and how to expand the feed
-- `/api/events` curated feed, with optional live merge from delhi2go when `DELHI2GO_API_KEY` is set
+- `/api/events`: curated feed + `src/data/imports/*.csv` + free live pulls (IndianEvents, Tradefest), plus delhi2go when `DELHI2GO_API_KEY` is set
+
+## Adding events
+
+| Way | When | Who sees it |
+| --- | --- | --- |
+| **Add event** button on the dashboard | One-off find (e.g. Pet Fed spotted on Instagram) | Only your browser — use **Download CSV** to share |
+| **Upload CSV** on the dashboard | A batch from Meta AI / a spreadsheet | Only your browser |
+| CSV file in `src/data/imports/` | Shared with the team — commit + redeploy | Everyone |
+| Entry in `src/data/events.ts` | Hand-curated flagship events with a full Darveo note | Everyone |
+
+CSV columns: `title, subtitle, description, category, start_date, end_date, start_time, venue, city, area, url, organizer, tags, why_relevant, audience, cost` (`tags` separated by `;`). Duplicates of existing events are skipped automatically.
+
+### Venue sweep
+
+`src/data/venues.ts` lists the NCR venues where events keep happening (Bharat Mandapam, Yashobhoomi, IEML, NSIC Okhla, IHC, Aerocity, central Delhi summit hotels, Gurugram business district). The **Venues** page shows what is already on the radar per venue, plus each venue's official calendar, listing sites, and Instagram / LinkedIn / YouTube search shortcuts. Sweep weekly and add what is missing.
+
+Live feeds are venue-aware: an IndianEvents, Tradefest or delhi2go listing held at a registry venue is kept even if it doesn't look B2B, so brand-heavy consumer shows show up under **Consumer & Brand Festivals**.
 
 ## Run locally
 

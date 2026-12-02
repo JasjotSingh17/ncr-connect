@@ -57,6 +57,13 @@ export function hasB2bSignal(...texts: Array<string | null | undefined>): boolea
 export function inferCategory(...texts: Array<string | null | undefined>): EventCategory {
   const hay = texts.filter(Boolean).join(" ").toLowerCase();
   if (/logistic|warehous|supply.?chain|material handling/.test(hay)) return "logistics";
+  if (
+    /pet fed|pet (expo|fair|festival|show|carnival)|\bpets\b|pet parents|pet care|lifestyle (expo|exhibition|fair)|consumer (expo|fair|show)/.test(
+      hay
+    )
+  ) {
+    return "consumer-expo";
+  }
   if (/food|fmcg|beverage|culinary|annapoorna|aahhar|distributor/.test(hay)) {
     return "food-distribution";
   }
