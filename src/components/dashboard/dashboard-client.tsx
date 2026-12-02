@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AlertCircle, Loader2 } from "lucide-react";
+import { AddEventSheet } from "@/components/dashboard/add-event-sheet";
 import { EventCard } from "@/components/dashboard/event-card";
 import {
   FiltersBar,
@@ -10,7 +11,7 @@ import {
   type FiltersState,
 } from "@/components/dashboard/filters-bar";
 import { StatsRow } from "@/components/dashboard/stats-row";
-import { parseEventsCsv } from "@/lib/csv-import";
+import { eventsToCsv, parseEventsCsv } from "@/lib/csv-import";
 import {
   clearLocalCsvImports,
   loadLocalCsvImports,
@@ -135,6 +136,32 @@ export function DashboardClient() {
     }
   };
 
+  const onManualAdd = (event: NcrEvent): string | null => {
+    const { added, skippedDuplicates } = partitionNewEvents(events, [event]);
+    if (added.length === 0) {
+      const existing = skippedDuplicates[0];
+      return `Looks like this is already on the radar${existing ? ` ("${existing.title}")` : ""}.`;
+    }
+    const nextLocal = mergeUnique(localImports, added);
+    setLocalImports(nextLocal);
+    saveLocalCsvImports(nextLocal);
+    setCsvStatus({
+      message: `Added "${event.title}" (saved in this browser — Download CSV to share)`,
+      localCount: nextLocal.length,
+    });
+    return null;
+  };
+
+  const onDownloadLocalImports = () => {
+    const blob = new Blob([eventsToCsv(localImports)], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ncr-radar-added-events-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const onClearLocalImports = () => {
     clearLocalCsvImports();
     setLocalImports([]);
@@ -156,7 +183,9 @@ export function DashboardClient() {
         onCsvFile={onCsvFile}
         csvStatus={csvStatus}
         onClearLocalImports={onClearLocalImports}
+        onDownloadLocalImports={onDownloadLocalImports}
         csvBusy={csvBusy}
+        actions={<AddEventSheet onAdd={onManualAdd} />}
       />
 
       {loading && (

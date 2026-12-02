@@ -112,7 +112,9 @@ export function scoresDarveoFit(event: NcrEvent): boolean {
     event.category === "auto-aftermarket" ||
     event.category === "textile-apparel" ||
     event.category === "packaging-print" ||
-    event.category === "d2c-brand"
+    event.category === "d2c-brand" ||
+    // Consumer festivals (Pet Fed etc.) pack dozens of D2C brand booths into one hall.
+    event.category === "consumer-expo"
   ) {
     return true;
   }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { CalendarIcon, Search, Upload, X } from "lucide-react";
+import { CalendarIcon, Download, Search, Upload, X } from "lucide-react";
 import type { DateRange } from "react-day-picker";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
@@ -57,7 +57,10 @@ interface FiltersBarProps {
   onCsvFile?: (file: File) => void;
   csvStatus?: CsvImportStatus | null;
   onClearLocalImports?: () => void;
+  onDownloadLocalImports?: () => void;
   csvBusy?: boolean;
+  /** Extra controls rendered at the start of the import row (e.g. Add event). */
+  actions?: React.ReactNode;
 }
 
 function rangeFromFilters(dateFrom?: string, dateTo?: string): DateRange | undefined {
@@ -92,7 +95,9 @@ export function FiltersBar({
   onCsvFile,
   csvStatus,
   onClearLocalImports,
+  onDownloadLocalImports,
   csvBusy,
+  actions,
 }: FiltersBarProps) {
   const set = <K extends keyof FiltersState>(key: K, v: FiltersState[K]) =>
     onChange({ ...value, [key]: v });
@@ -282,6 +287,7 @@ export function FiltersBar({
 
         {onCsvFile && (
           <div className="flex flex-wrap items-center gap-2">
+            {actions}
             <input
               ref={fileRef}
               type="file"
@@ -305,6 +311,19 @@ export function FiltersBar({
               <Upload className="h-3.5 w-3.5" />
               Upload CSV
             </Button>
+            {csvStatus && csvStatus.localCount > 0 && onDownloadLocalImports && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-8 gap-1.5"
+                onClick={onDownloadLocalImports}
+                title="Commit this file to src/data/imports/ so the whole team sees these events"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Download CSV ({csvStatus.localCount})
+              </Button>
+            )}
             {csvStatus && csvStatus.localCount > 0 && onClearLocalImports && (
               <Button
                 type="button"

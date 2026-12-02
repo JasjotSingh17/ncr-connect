@@ -10,7 +10,8 @@ export type EventCategory =
   | "auto-aftermarket"
   | "textile-apparel"
   | "packaging-print"
-  | "d2c-brand";
+  | "d2c-brand"
+  | "consumer-expo";
 
 export type EventCity =
   | "New Delhi"
@@ -52,6 +53,35 @@ export interface NcrEvent {
   audience: string;
   cost?: string;
   isPast?: boolean;
+}
+
+export type VenueKind =
+  | "exhibition-centre"
+  | "convention-centre"
+  | "hotel-cluster"
+  | "business-district";
+
+export interface VenueLink {
+  label: string;
+  url: string;
+  kind: "official" | "aggregator" | "social";
+}
+
+/** A place in Delhi NCR where expos / summits / meetups keep happening. */
+export interface NcrVenue {
+  id: string;
+  name: string;
+  area: string;
+  city: EventCity;
+  kind: VenueKind;
+  /** What usually runs here — helps decide how often to sweep it. */
+  hosts: string;
+  sweep: "weekly" | "monthly";
+  /** Patterns matched against an event's venue / area / title to tag it to this venue. */
+  matchers: RegExp[];
+  /** Short search phrase used to build Instagram / LinkedIn / YouTube lookups. */
+  socialQuery: string;
+  links: VenueLink[];
 }
 
 export interface EventSource {

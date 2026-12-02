@@ -2,6 +2,19 @@ import type { EventSource } from "@/lib/types";
 
 export const EVENT_SOURCES: EventSource[] = [
   {
+    id: "venue-sweep",
+    name: "NCR venue sweep",
+    kind: "manual",
+    url: "/venues",
+    coverage:
+      "Calendars, listing pages and Instagram / LinkedIn / YouTube searches for the eight NCR venues where most expos, summits and brand festivals happen.",
+    howToUse:
+      "Weekly: open the Venues page, check each venue's links, add anything missing with Add event. Catches consumer shows with big brand floors (Pet Fed at NSIC) that B2B feeds skip.",
+    reliability: "high",
+    free: true,
+    categories: ["trade-expo", "consumer-expo", "d2c-brand", "cxo-networking", "startup"],
+  },
+  {
     id: "foaid",
     name: "FOAID India",
     kind: "official-site",

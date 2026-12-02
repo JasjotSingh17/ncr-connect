@@ -14,6 +14,7 @@ const CATEGORIES = new Set<EventCategory>([
   "textile-apparel",
   "packaging-print",
   "d2c-brand",
+  "consumer-expo",
 ]);
 
 const CITIES = new Set<EventCity>([
@@ -236,4 +237,55 @@ export function parseEventsCsv(text: string): CsvImportResult {
   }
 
   return { events, skippedInvalid };
+}
+
+export const CSV_COLUMNS = [
+  "title",
+  "subtitle",
+  "description",
+  "category",
+  "start_date",
+  "end_date",
+  "start_time",
+  "venue",
+  "city",
+  "area",
+  "url",
+  "organizer",
+  "tags",
+  "why_relevant",
+  "audience",
+  "cost",
+] as const;
+
+function csvCell(value: string | undefined): string {
+  const v = value ?? "";
+  return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+}
+
+/** Serialize events into the same CSV shape parseEventsCsv() reads. */
+export function eventsToCsv(events: NcrEvent[]): string {
+  const rows = events.map((e) =>
+    [
+      e.title,
+      e.subtitle,
+      e.description,
+      e.category,
+      e.startDate,
+      e.endDate,
+      e.startTime,
+      e.venue,
+      e.city,
+      e.area,
+      e.url,
+      e.organizer,
+      e.tags.filter((t) => t !== "meta-ai-csv").join(";"),
+      e.whyRelevant,
+      e.audience,
+      e.cost,
+    ]
+      .map(csvCell)
+      .join(",")
+  );
+  return [CSV_COLUMNS.join(","), ...rows].join("\n") + "\n";
 }

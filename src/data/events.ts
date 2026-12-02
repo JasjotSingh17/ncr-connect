@@ -1448,6 +1448,28 @@ export const CURATED_EVENTS: NcrEvent[] = [
     audience: "Senior marketing, brand and communications leaders",
     isPast: true,
   },
+  {
+    id: "pet-fed-delhi-2026",
+    title: "Pet Fed Delhi 2026",
+    subtitle: "India's biggest pet festival — 12th edition",
+    description:
+      "Two-day consumer festival for pet parents with a large brand marketplace — pet food, grooming, vet care, pet-tech, insurance and accessories brands exhibiting side by side, plus shows, competitions and adoption drives. The Mumbai finale of the 11th edition (Mar 2026) was billed at 100+ pet brands and 15,000+ visitors.",
+    category: "consumer-expo",
+    startDate: "2026-12-12",
+    endDate: "2026-12-13",
+    startTime: "11:00 AM – 9:00 PM",
+    venue: "NSIC Exhibition Ground, Okhla",
+    city: "New Delhi",
+    area: "Okhla",
+    url: "https://petfed.org/products/pet-fed-delhi-2026",
+    organizer: "Pet Fed India",
+    sourceId: "venue-sweep",
+    tags: ["pets", "D2C", "brands", "consumer", "marketplace"],
+    whyRelevant:
+      "Not a B2B summit, but the exhibitor floor is a dense room of D2C pet brands (food, grooming, vet clinics, pet-tech) — founders and growth leads staffing their own booths. Walk the floor with a pitch for support, order-tracking, WhatsApp commerce and vet-booking agents.",
+    audience: "Pet parents; exhibitors are D2C pet brands, clinics and pet-tech startups",
+    cost: "Tickets on petfed.org",
+  },
 ];
 
 export const CATEGORY_LABELS: Record<NcrEvent["category"], string> = {
@@ -1463,6 +1485,7 @@ export const CATEGORY_LABELS: Record<NcrEvent["category"], string> = {
   "textile-apparel": "Textile & Apparel",
   "packaging-print": "Packaging & Print",
   "d2c-brand": "D2C & Brand Commerce",
+  "consumer-expo": "Consumer & Brand Festivals",
 };
 
 export const CITY_OPTIONS = [
