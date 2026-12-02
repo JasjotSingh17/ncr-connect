@@ -97,7 +97,7 @@ export const CURATED_EVENTS: NcrEvent[] = [
     title: "Amazon Smbhav 2026",
     description:
       "Amazon's flagship MSME / seller ecosystem day at Bharat Mandapam — sellers, enablers and digital commerce partners.",
-    category: "startup",
+    category: "d2c-brand",
     startDate: "2026-12-09",
     endDate: "2026-12-09",
     venue: "Bharat Mandapam (Hall 4FF, 5FF)",
@@ -1469,6 +1469,48 @@ export const CURATED_EVENTS: NcrEvent[] = [
       "Not a B2B summit, but the exhibitor floor is a dense room of D2C pet brands (food, grooming, vet clinics, pet-tech) — founders and growth leads staffing their own booths. Walk the floor with a pitch for support, order-tracking, WhatsApp commerce and vet-booking agents.",
     audience: "Pet parents; exhibitors are D2C pet brands, clinics and pet-tech startups",
     cost: "Tickets on petfed.org",
+  },
+  {
+    id: "adtech-new-delhi-2027",
+    title: "ad:tech New Delhi 2027",
+    subtitle: "Marketing & ad-tech conference with D2C Talks track",
+    description:
+      "Two-day marketing, media and ad-tech conference and expo. Runs a dedicated D2C Talks track for founders and growth heads of direct-to-consumer brands, alongside CMO keynotes and martech exhibitors.",
+    category: "d2c-brand",
+    startDate: "2027-03-17",
+    endDate: "2027-03-18",
+    venue: "Yashobhoomi (IICC), Dwarka",
+    city: "New Delhi",
+    area: "Dwarka Sector 25",
+    url: "https://newdelhi.ad-tech.com/",
+    organizer: "ad:tech / Comexposium",
+    sourceId: "adtech",
+    tags: ["D2C", "marketing", "CMO", "martech", "brands", "AI"],
+    whyRelevant:
+      "D2C growth and marketing leads in one place — pitch support, retention and catalog agents in the D2C Talks track and on the expo floor.",
+    audience: "CMOs, D2C founders, growth and performance-marketing teams, martech vendors",
+    cost: "Delegate pass; expo pass",
+  },
+  {
+    id: "franchise-india-expo-2027",
+    title: "Franchise India Expo 2027",
+    subtitle: "Franchise & retail show",
+    description:
+      "Large franchise and retail expo — consumer, food, beauty, education and retail brands looking for franchise partners and investors, with conference sessions on retail expansion.",
+    category: "d2c-brand",
+    startDate: "2027-05-16",
+    endDate: "2027-05-17",
+    venue: "Yashobhoomi (IICC), Dwarka",
+    city: "New Delhi",
+    area: "Dwarka Sector 25",
+    url: "https://www.franchiseindia.com/expo/",
+    organizer: "Franchise India",
+    sourceId: "franchise-india",
+    tags: ["D2C", "franchise", "retail", "brands", "expansion"],
+    whyRelevant:
+      "Hundreds of consumer brands scaling into new stores and cities — prime buyers for lead-handling, partner-onboarding and multi-outlet ops agents.",
+    audience: "Consumer and retail brand owners, franchisees, investors",
+    cost: "Visitor pass on franchiseindia.com",
   },
 ];
 
