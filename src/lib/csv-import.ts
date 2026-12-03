@@ -15,6 +15,10 @@ const CATEGORIES = new Set<EventCategory>([
   "packaging-print",
   "d2c-brand",
   "consumer-expo",
+  "real-estate",
+  "healthcare",
+  "cx-support",
+  "hospitality",
 ]);
 
 const CITIES = new Set<EventCity>([

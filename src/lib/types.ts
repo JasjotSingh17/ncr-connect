@@ -11,7 +11,11 @@ export type EventCategory =
   | "textile-apparel"
   | "packaging-print"
   | "d2c-brand"
-  | "consumer-expo";
+  | "consumer-expo"
+  | "real-estate"
+  | "healthcare"
+  | "cx-support"
+  | "hospitality";
 
 export type EventCity =
   | "New Delhi"

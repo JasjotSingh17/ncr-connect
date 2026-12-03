@@ -114,7 +114,12 @@ export function scoresDarveoFit(event: NcrEvent): boolean {
     event.category === "packaging-print" ||
     event.category === "d2c-brand" ||
     // Consumer festivals (Pet Fed etc.) pack dozens of D2C brand booths into one hall.
-    event.category === "consumer-expo"
+    event.category === "consumer-expo" ||
+    // Lead-heavy, conversation-heavy sectors: AI agents sell on enquiries, bookings and support.
+    event.category === "real-estate" ||
+    event.category === "healthcare" ||
+    event.category === "cx-support" ||
+    event.category === "hospitality"
   ) {
     return true;
   }

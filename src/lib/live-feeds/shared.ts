@@ -64,6 +64,26 @@ export function inferCategory(...texts: Array<string | null | undefined>): Event
   ) {
     return "consumer-expo";
   }
+  if (
+    /customer experience|\bcx\b|contact cent(er|re)|customer (success|service|support)|call cent(er|re)/.test(
+      hay
+    )
+  ) {
+    return "cx-support";
+  }
+  if (
+    /hospital|healthcare|health ?tech|medical|diagnostic|clinic|pharma|medtech|\bhealth (summit|expo|conclave)/.test(
+      hay
+    )
+  ) {
+    return "healthcare";
+  }
+  if (/real estate|realty|property (expo|show|fair)|proptech|credai|naredco|housing expo/.test(hay)) {
+    return "real-estate";
+  }
+  if (/hospitality|hotelier|restaurant|\bhotel (expo|summit|show)|\bhoreca\b|cloud kitchen/.test(hay)) {
+    return "hospitality";
+  }
   if (/food|fmcg|beverage|culinary|annapoorna|aahhar|distributor/.test(hay)) {
     return "food-distribution";
   }
