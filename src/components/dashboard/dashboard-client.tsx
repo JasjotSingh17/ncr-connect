@@ -39,6 +39,7 @@ function createDefaultFilters(): FiltersState {
     dateTo: undefined,
     interest: "all",
     darveoFitOnly: false,
+    hideRegistrationClosed: true,
   };
 }
 

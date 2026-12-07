@@ -38,6 +38,7 @@ export interface FiltersState {
   dateTo?: string;
   interest: InterestStatus | "all";
   darveoFitOnly: boolean;
+  hideRegistrationClosed: boolean;
 }
 
 export function defaultDateFrom(): string {
@@ -275,15 +276,26 @@ export function FiltersBar({
       </div>
 
       <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground/85">
-          <input
-            type="checkbox"
-            className="h-4 w-4 rounded border-border accent-[hsl(var(--teal))]"
-            checked={value.darveoFitOnly}
-            onChange={(e) => set("darveoFitOnly", e.target.checked)}
-          />
-          Show only events tagged as a strong Darveo / AI-agentic networking fit
-        </label>
+        <div className="flex flex-col gap-2">
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground/85">
+            <input
+              type="checkbox"
+              className="h-4 w-4 rounded border-border accent-[hsl(var(--teal))]"
+              checked={value.darveoFitOnly}
+              onChange={(e) => set("darveoFitOnly", e.target.checked)}
+            />
+            Show only events tagged as a strong Darveo / AI-agentic networking fit
+          </label>
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground/85">
+            <input
+              type="checkbox"
+              className="h-4 w-4 rounded border-border accent-[hsl(var(--teal))]"
+              checked={value.hideRegistrationClosed}
+              onChange={(e) => set("hideRegistrationClosed", e.target.checked)}
+            />
+            Hide events whose registration is closed
+          </label>
+        </div>
 
         {onCsvFile && (
           <div className="flex flex-wrap items-center gap-2">

@@ -1,0 +1,477 @@
+{
+  "aahar-2027": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "evidence": "No AAHAR 2027 registration page yet; dates 2–6 Mar confirmed by press."
+  },
+  "acetech-delhi-2026": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://tickets.acetechexpo.com/register",
+    "evidence": "Visitor registration page live; fee not shown."
+  },
+  "acma-components-2027": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://bharat-mobility.com/visitor-registration",
+    "evidence": "Part of Bharat Mobility — visitor registration not yet open."
+  },
+  "adtech-new-delhi-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…- 2:30pm Workshop 2 - 5th March, 3:00pm - 3:45 pm Register Now View All --> Upcoming events 29 – 31 Oct 2025 iMedia Retail Summit Da…"
+  },
+  "agri-x-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…l VISITOR Visitor Profile Lucky Visitor Programme Visitor Registration Venue PARTNERS Partnership Opportunities Industry Partners Associatio…"
+  },
+  "aha-india-healthcare-forum-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…ience, simulation and celebration in Navi Mumbai. Register Now ↗ Dates 18–20 Feb 2027 Venue Navi Mumbai Registration Open Now --> We…",
+    "price": "₹3,000 – ₹20,000"
+  },
+  "amazon-smbhav-2026": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://www.smbhav-summit.com/",
+    "evidence": "Official site is script-only; registration status not visible. Date corrected to 10 Dec."
+  },
+  "annapoorna-inter-food-2026": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://annapoornainterfood.com/Visitor-Registration",
+    "evidence": "Visitor registration form live for 9–11 Dec."
+  },
+  "auto-ev-bharat-2026": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…isit Visitor Profile Key Visitor Delegations 2026 Visitor Registration Accommodation and Stay How to reach Venue Conference Pricing Book a B…"
+  },
+  "automation-expo-north-2026": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "price": "Free visitor registration",
+    "registerUrl": "https://northvisitor.automationindiaexpo.com/DelhiRegistrationPage.aspx",
+    "evidence": "Free visitor registration form is live for 9–11 Dec."
+  },
+  "bharat-mobility-2027": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://bharat-mobility.com/visitor-registration",
+    "evidence": "Organiser says visitor registration for 2027 will open soon."
+  },
+  "convergence-india-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "price": "Free visitor pass; delegate ₹10,000–₹20,000",
+    "registerUrl": "https://register.convergenceindia.org/",
+    "evidence": "'Get your pass' live for 23–25 Mar. Smart Cities India is now Bharat Future Cities Expo."
+  },
+  "foodx-global-pune-2026": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…xhibit at Foodx Global Expo 2027 Register Visitor Register Now for Free Entry 2027 Register Delegate Register Your Delegate Interest…",
+    "price": "Free"
+  },
+  "franchise-india-expo-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "price": "Expo visit ₹2,000 (1 day) / ₹3,000 (2 days); Sunday ₹999 + tax; premium ₹7,000–₹10,000",
+    "registerUrl": "https://www.franchiseindia.com/expo/conference-pricing.php",
+    "evidence": "2027 price list is up; the 'Registration closed' banner is left over from the Oct 2026 Mumbai show."
+  },
+  "ft-india-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…ation International Buyer Registration Contact Us Register Now × Register As Book Your Space Visitor Registration Delegate Registrat…"
+  },
+  "gartex-kolkata-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…ister --> --> Gartex Texprocess India --> --> --> Register Now Enquire to Exhibit Register To Visit The Show About The Show Show Pre…"
+  },
+  "gartex-mumbai-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…ister --> --> Gartex Texprocess India --> --> --> Register Now Enquire to Exhibit Register To Visit The Show About The Show Show Pre…"
+  },
+  "geosmart-india-2026": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "price": "Delegate ₹24,000 industry / ₹10,000 startup + GST (spot rates higher from 11 Dec); expo visit separate",
+    "registerUrl": "https://geospatialworld.net/gsi/2026/registration.html",
+    "evidence": "Registration page lists regular rates till 10 Dec, spot rates after."
+  },
+  "girs-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…l Awards 2025 Great India Retail Awards 2024 More Register Now Register Now --> Login Overview What Awaits You Agenda Highlights Fiv…",
+    "price": "₹15,000 – ₹25,000"
+  },
+  "gurugram-real-estate-expo-jan-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "price": "Free visitor registration",
+    "registerUrl": "https://iitexpo.com/getpass?event=19",
+    "evidence": "Pass page says registration is free; dates 15–18 Jan confirmed."
+  },
+  "iamai-ids-2027": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://www.indiadigitalsummit.in/",
+    "evidence": "Only an 'express interest' form so far; passes not on sale yet."
+  },
+  "iife-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://indiainternationalfarmingexpo.com/visitor/",
+    "evidence": "Visitor registration form live for 6–8 Jan."
+  },
+  "imed-mumbai-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…huttle Service --> Venue --> Organizers Contact ✖ Register Now Book Your Space Visitor Registration --> --> About IMED 2027 India Me…"
+  },
+  "imtex-2027": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://www.imtex.in/",
+    "evidence": "Site blocks automated checks; visitor registration is usually free — confirm on imtex.in."
+  },
+  "india-agentic-ai-cx-week-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://e4mevents.com/aimartechcx/registration",
+    "evidence": "Register Now / pass selection live for 27–29 Jan; prices shown after choosing a pass."
+  },
+  "india-horeca-expo-bengaluru-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…Exhibitor Enquiry Visit Why Visit Visitor Profile Visitor Registration Business Matchmaking Services Bengaluru Coimbatore Travel Bengaluru C…"
+  },
+  "india-hospitality-horeca-pune-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…y Visit Visitor Profile Prestigious Venue CONTACT Register Now 3 Business Days: 17 - 19 FEBRUARY 2027, MAHALAXMI LAWNS HALLS (KARVE…"
+  },
+  "india-med-expo-bengaluru-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…case your products/services to prospective buyers Book Your Stall Now Related Trade Fairs Water Expo Ludhiana 2026 Ludhiana, India 2026…"
+  },
+  "indianevents-akaash-singh-2027-01-27": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "No registration wording found on the page."
+  },
+  "indianevents-chicago-2027-01-21": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "Page returned HTTP 403."
+  },
+  "indianevents-elf-lyons-2026-12-19": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "Page returned HTTP 403."
+  },
+  "indianevents-jimmy-carr-2027-02-05": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "No registration wording found on the page."
+  },
+  "indianevents-matecia-east-north-east-india-2027-2027-02-12": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…e, projects and opportunities shaping the region. Register NowTo : Exhibit your brand to a targeted, high-growth audience. Network w… (some passes show sold out)"
+  },
+  "indianevents-samay-raina-at-ig-indoor-stadium-2027-03-26": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "No registration wording found on the page."
+  },
+  "indianevents-samay-raina-at-yashobhoomi-2027-02-05": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "No registration wording found on the page.",
+    "price": "₹2,300 – ₹3,000"
+  },
+  "indianevents-surajkund-international-atmanirbhar-craft-festival-2027-02-01": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "No registration wording found on the page."
+  },
+  "indusfood-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…hange B2B Meetings India Global Culinary Exchange REGISTER NOW Discover new possibilities, build powerful collaborations, and expand…"
+  },
+  "intl-d2c-conclave-bengaluru-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "price": "Delegate ₹1,750 silver / ₹3,500 gold; pitch + gold ₹7,000",
+    "registerUrl": "https://d2c.globalstartups.club/bengaluru",
+    "evidence": "Bengaluru edition page lists passes for 10 Apr."
+  },
+  "intl-d2c-conclave-mumbai-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "price": "Delegate ₹1,750 silver / ₹3,500 gold; pitch + gold ₹7,000",
+    "registerUrl": "https://summit.globalstartups.club/mumbai/checkout?product=gold&programme=International+D2C+Conclave",
+    "evidence": "Mumbai passes on sale. Date corrected to 23 Jan."
+  },
+  "iw-expo-mumbai-2027": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://iwexpo.com/visitor/",
+    "evidence": "Official site only lists the Pune edition (22–24 Apr); Mumbai 2027 not confirmed."
+  },
+  "lighting-hometech-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://acem7.com/forms/",
+    "evidence": "Organiser's visitor form lists this expo. Dates unclear: 15–17 Feb per latest release (earlier one said Jan)."
+  },
+  "logimat-india-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…FEB 2027 Bombay Exhibition Centre, Mumbai, India Register Now Home Exhibit At a Glance Exhibitor Profile Exhibitor Registration Ger…"
+  },
+  "media-expo-mumbai-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…026 KOCHI Adlux Convention Centre Visit Website ↗ Visitor Registration ↗ --> 04 - 06 Dec 2026 HYDERABAD Hitex Exhibition Centre Visit Websit…"
+  },
+  "medical-fair-india-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…o Report Visitors At a glance Exhibitor List 2026 Visitor Registration – New Delhi 2026 Exhibitors At a glance Facts & Figures Exhibitor App…"
+  },
+  "medicall-kolkata-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://www.medicall.in/medical-exhibition-registration-online.php",
+    "evidence": "Visitor form offers Medicall Kolkata 2027; trade visitors only."
+  },
+  "meta-ai-csv-foodex-india-2026-2026-12-16": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "Page returned HTTP 404."
+  },
+  "meta-ai-csv-glass-technology-india-2026-2026-12-10": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "Page returned HTTP 404."
+  },
+  "meta-ai-csv-idac-delhi-2027-2027-01-14": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…mmit Infinity Awards Arth Collaborate EXHIBIT NOW REGISTER NOW EXHIBIT NOW REGISTER NOW Delhi - 14–16 January 2027 Mumbai - 04–06 Ma…"
+  },
+  "meta-ai-csv-india-itme-2026-2026-12-04": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://india-itme.com/#/visitorregistration/ITME2026",
+    "evidence": "Show is on now (4–9 Dec); online form is script-only — on-site registration likely."
+  },
+  "meta-ai-csv-india-women-trade-fair-2026-2026-12-18": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://ficciflo-iwtf.com/",
+    "evidence": "Site has a visitor registration form but blocks automated checks. Listed as free entry."
+  },
+  "meta-ai-csv-light-led-expo-india-2026-2026-12-17": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "www.instagram.com needs a login — check by hand."
+  },
+  "meta-ai-csv-municipalika-2026-capex-pwx-2026-12-09": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "Page returned HTTP 404."
+  },
+  "meta-ai-csv-satte-2027-2027-01-19": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…71 Enter number from the image! Incorrect number! Register Now Add to Outlook Quick Links Book A Stand Visitor Registration Buyer Re…"
+  },
+  "meta-ai-csv-textile-fairs-india-yarnex-f-a-show-homtex-apparel-sourcing-fair-2026-12-09": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "Page could not be loaded (timeout)."
+  },
+  "meta-ai-csv-tiny-tales-india-christmas-edition-2026-12-19": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "evidence": "No listing found on District, Allevents or GMR Aerocity — confirm the event is happening."
+  },
+  "nasscom-ai-ncr-sample": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "No registration wording found on the page."
+  },
+  "nasscom-ntlf-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…ebruary 24-25, 2027 9 AM Onwards Fairmont, Mumbai REGISTER NOW What is NTLF? Now in its 35th edition, the Nasscom Technology & Leade…",
+    "price": "₹29,000 – ₹51,000"
+  },
+  "navi-mumbai-real-estate-expo-apr-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "price": "Free visitor registration",
+    "registerUrl": "https://iitexpo.in/getpass?event=20",
+    "evidence": "Free pass form live; dates conflict (16–19 vs 23–26 Apr) — confirm before going."
+  },
+  "pet-fed-delhi-2026": {
+    "status": "closed",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "price": "₹599 one-day; ₹2,499 buddy (both showing sold out)",
+    "registerUrl": "https://petfed.org/products/pet-fed-delhi-2026",
+    "evidence": "Both passes show 'sold out or unavailable'; organiser says no venue sales once passes sell out. Re-check before going."
+  },
+  "pibs-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://mcciapune.com/events/events-registration-page/3055",
+    "evidence": "Register button live; payment offline only; fee not shown."
+  },
+  "printpack-india-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "Visitor Registration Visitor Guidelines FAQ Welcome to Visitor's Registration Portal Have…"
+  },
+  "product-hunt-delhi-sample": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…36-Hour Hackathon, Indore Wed, 10 Feb • 09:00 AM Book Tickets 45+ Interested Featured Gurugram's Most-Loved View all Recently explo…"
+  },
+  "public-health-transformation-summit-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…c health, together. 29 January 2027 · New Delhi · Registrations open Register Summit Co-Chairs Dr. Vinod Paul Former Member, Health, NITI… (some passes show sold out)"
+  },
+  "pune-expo-2026": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "registerUrl": "https://mcciapune.com/events/events-detail-page/3040/",
+    "evidence": "MCCIA visitor page for 22–24 Dec has a Register button; fee not stated."
+  },
+  "pune-gcc-summit-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…V. Amritkar saahila@mcciapune.com +91 98901 77324 Register Now Report Come for the insights. Stay for the ecosystem. MAHRATTA CHAMBE…"
+  },
+  "rai-rls-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…ards Image Gallery Video Gallery Knowledge Report Register Now Contact Brochure 18 - 19 February, 2027 Jio World Convention Centre,…"
+  },
+  "storyboard18-genz-bengaluru-2026": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "evidence": "Storyboard18 confirms a Bengaluru edition around 17–18 Dec; no venue or registration page published."
+  },
+  "tiecon-pune-2027": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…genda Tickets Our Team Partners Plan Your Visit X Register Now About Speakers Agenda Tickets Our Team Partners Plan Your Visit X 5–6…",
+    "price": "₹8,499 – ₹12,499"
+  },
+  "tradefest-education-worldwide-india-fair-bangalore": {
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "…ts / Visitors to Register for our Education Fairs Register Now - Entry Free for Students, Parents and Guardians Register Now! Our Su…",
+    "price": "Free"
+  },
+  "tradefest-india-international-travel-mart-kolkata": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "No registration wording found on the page."
+  },
+  "tradefest-ttf-travel-tourism-fair-bengaluru": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "auto",
+    "evidence": "No registration wording found on the page."
+  },
+  "world-of-hospitality-mumbai-2027": {
+    "status": "unknown",
+    "checkedAt": "2026-12-07",
+    "method": "manual",
+    "price": "Free entry",
+    "registerUrl": "https://wohform.stmin.dev/",
+    "evidence": "Organiser form says free entry but no 2027 dates load; listings disagree (19–21 Jan vs 2–4 Feb)."
+  }
+}

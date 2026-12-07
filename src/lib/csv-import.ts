@@ -1,5 +1,7 @@
 import { normalizeUrl, slugify } from "@/lib/live-feeds/shared";
-import type { EventCategory, EventCity, NcrEvent } from "@/lib/types";
+import type { EventCategory, EventCity, NcrEvent, RegistrationStatus } from "@/lib/types";
+
+const REGISTRATION_STATUSES = new Set<RegistrationStatus>(["open", "closed", "invite-only"]);
 
 const CATEGORIES = new Set<EventCategory>([
   "design-furniture",
@@ -176,6 +178,16 @@ function mapRow(
     cost: cell(row, idx, "cost") || undefined,
   };
 
+  const registration = cell(row, idx, "registration").toLowerCase();
+  if (REGISTRATION_STATUSES.has(registration as RegistrationStatus)) {
+    event.registration = {
+      status: registration as RegistrationStatus,
+      price: event.cost,
+      checkedAt: new Date().toISOString().slice(0, 10),
+      method: "manual",
+    };
+  }
+
   void rowNumber;
   return { event };
 }
@@ -260,6 +272,7 @@ export const CSV_COLUMNS = [
   "why_relevant",
   "audience",
   "cost",
+  "registration",
 ] as const;
 
 function csvCell(value: string | undefined): string {
@@ -286,7 +299,8 @@ export function eventsToCsv(events: NcrEvent[]): string {
       e.tags.filter((t) => t !== "meta-ai-csv").join(";"),
       e.whyRelevant,
       e.audience,
-      e.cost,
+      e.registration?.price ?? e.cost,
+      e.registration?.status === "unknown" ? "" : e.registration?.status,
     ]
       .map(csvCell)
       .join(",")

@@ -1,4 +1,5 @@
 import { CURATED_EVENTS } from "@/data/events";
+import { registrationClosed } from "@/data/registration";
 import type { EventCategory, EventCity, InterestStatus, NcrEvent } from "@/lib/types";
 
 export function parseLocalDate(isoDate: string): Date {
@@ -63,6 +64,7 @@ export interface EventFilters {
   dateTo?: string;
   interest?: InterestStatus | "all";
   darveoFitOnly?: boolean;
+  hideRegistrationClosed?: boolean;
 }
 
 export function toIsoDate(date: Date): string {
@@ -142,6 +144,7 @@ export function filterEvents(
       }
       if (!matchesCityFilter(event, filters.city)) return false;
       if (filters.darveoFitOnly && !scoresDarveoFit(event)) return false;
+      if (filters.hideRegistrationClosed && registrationClosed(event)) return false;
 
       const status = interestMap[event.id] ?? "none";
       if (filters.interest && filters.interest !== "all" && status !== filters.interest) {

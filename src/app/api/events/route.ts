@@ -10,6 +10,7 @@ import {
   resolveCity,
 } from "@/lib/live-feeds/shared";
 import { matchVenue } from "@/data/venues";
+import { withRegistration } from "@/data/registration";
 import type { NcrEvent } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -142,6 +143,8 @@ export async function GET() {
     : anyLiveError
       ? "error"
       : "off";
+
+  events = withRegistration(events);
 
   return NextResponse.json({
     generatedAt: new Date().toISOString(),

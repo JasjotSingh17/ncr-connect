@@ -1,6 +1,7 @@
 "use client";
 
-import { ExternalLink, MapPin, Building2 } from "lucide-react";
+import { ExternalLink, MapPin, Building2, Ticket } from "lucide-react";
+import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CATEGORY_LABELS } from "@/data/events";
@@ -8,9 +9,69 @@ import {
   daysUntil,
   formatDateRange,
   isHappeningNow,
+  parseLocalDate,
   scoresDarveoFit,
 } from "@/lib/events";
+import { registrationClosed } from "@/data/registration";
 import type { InterestStatus, NcrEvent } from "@/lib/types";
+import { cn } from "@/lib/utils";
+
+const shortDate = (iso: string) => format(parseLocalDate(iso), "d MMM");
+
+function RegistrationStrip({ event }: { event: NcrEvent }) {
+  const r = event.registration;
+  const closed = registrationClosed(event);
+  const price = r?.price ?? event.cost;
+
+  let label = "Registration not checked";
+  let tone = "border-border bg-muted/50 text-muted-foreground";
+  if (r) {
+    if (closed) {
+      label = r.status === "closed" ? "Registration closed" : "Registration deadline passed";
+      tone = "border-destructive/30 bg-destructive/5 text-destructive";
+    } else if (r.status === "open") {
+      label = r.deadline ? `Registration open · until ${shortDate(r.deadline)}` : "Registration open";
+      tone = "border-teal/40 bg-teal/10 text-teal";
+    } else if (r.status === "invite-only") {
+      label = "Invite-only / apply to attend";
+      tone = "border-saffron/40 bg-saffron/10 text-saffron";
+    } else {
+      label = "Registration status unclear";
+    }
+  }
+
+  return (
+    <div
+      className={cn(
+        "mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border px-3 py-2 text-sm",
+        tone
+      )}
+      title={r?.evidence}
+    >
+      <span className="inline-flex items-center gap-1.5 font-medium">
+        <Ticket className="h-3.5 w-3.5" />
+        {label}
+      </span>
+      {price && <span className="text-foreground/85">{price}</span>}
+      {r?.registerUrl && !closed && (
+        <a
+          href={r.registerUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 font-medium text-ink underline-offset-4 hover:underline"
+        >
+          Register
+          <ExternalLink className="h-3 w-3" />
+        </a>
+      )}
+      {r && (
+        <span className="text-[11px] text-muted-foreground">
+          {r.method === "manual" ? "verified" : "auto-checked"} {shortDate(r.checkedAt)}
+        </span>
+      )}
+    </div>
+  );
+}
 
 interface EventCardProps {
   event: NcrEvent;
@@ -97,6 +158,8 @@ export function EventCard({ event, interest, onInterestChange }: EventCardProps)
         </p>
         <p className="mt-1 text-sm leading-relaxed text-foreground/85">{event.whyRelevant}</p>
       </div>
+
+      <RegistrationStrip event={event} />
 
       <div className="mt-3 flex flex-wrap gap-1.5">
         {event.tags.map((tag) => (

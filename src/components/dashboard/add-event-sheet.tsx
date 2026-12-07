@@ -22,7 +22,7 @@ import {
 import { CATEGORY_LABELS, CITY_OPTIONS } from "@/data/events";
 import { NCR_VENUES } from "@/data/venues";
 import { normalizeUrl, slugify } from "@/lib/live-feeds/shared";
-import type { EventCategory, EventCity, NcrEvent } from "@/lib/types";
+import type { EventCategory, EventCity, NcrEvent, RegistrationStatus } from "@/lib/types";
 
 const OTHER_VENUE = "__other";
 
@@ -40,6 +40,8 @@ interface Draft {
   organizer: string;
   description: string;
   whyRelevant: string;
+  registration: RegistrationStatus;
+  price: string;
 }
 
 const EMPTY: Draft = {
@@ -56,6 +58,8 @@ const EMPTY: Draft = {
   organizer: "",
   description: "",
   whyRelevant: "",
+  registration: "unknown",
+  price: "",
 };
 
 interface AddEventSheetProps {
@@ -126,6 +130,16 @@ export function AddEventSheet({ onAdd }: AddEventSheetProps) {
       whyRelevant:
         draft.whyRelevant.trim() || "Added by hand — note why Darveo should be in this room.",
       audience: "Varies by organiser",
+      cost: draft.price.trim() || undefined,
+      registration:
+        draft.registration !== "unknown" || draft.price.trim()
+          ? {
+              status: draft.registration,
+              price: draft.price.trim() || undefined,
+              checkedAt: new Date().toISOString().slice(0, 10),
+              method: "manual",
+            }
+          : undefined,
     };
     const problem = onAdd(event);
     if (problem) {
@@ -266,6 +280,32 @@ export function AddEventSheet({ onAdd }: AddEventSheetProps) {
               placeholder="https://… (organiser page, Instagram or LinkedIn post)"
             />
           </Field>
+
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Registration">
+              <Select
+                value={draft.registration}
+                onValueChange={(v) => set("registration", v as RegistrationStatus)}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="unknown">Not checked</SelectItem>
+                  <SelectItem value="open">Open</SelectItem>
+                  <SelectItem value="closed">Closed</SelectItem>
+                  <SelectItem value="invite-only">Invite-only</SelectItem>
+                </SelectContent>
+              </Select>
+            </Field>
+            <Field label="Price (optional)">
+              <Input
+                value={draft.price}
+                onChange={(e) => set("price", e.target.value)}
+                placeholder="Free / ₹1,500 delegate"
+              />
+            </Field>
+          </div>
 
           <Field label="Organiser">
             <Input

@@ -19,7 +19,21 @@ Dashboard of **India B2B networking events** (Delhi NCR first, plus Mumbai, Pune
 | CSV file in `src/data/imports/` | Shared with the team — commit + redeploy | Everyone |
 | Entry in `src/data/events.ts` | Hand-curated flagship events with a full Darveo note | Everyone |
 
-CSV columns: `title, subtitle, description, category, start_date, end_date, start_time, venue, city, area, url, organizer, tags, why_relevant, audience, cost` (`tags` separated by `;`). Duplicates of existing events are skipped automatically.
+CSV columns: `title, subtitle, description, category, start_date, end_date, start_time, venue, city, area, url, organizer, tags, why_relevant, audience, cost, registration` (`tags` separated by `;`; `registration` is optional: `open`, `closed` or `invite-only`). Duplicates of existing events are skipped automatically.
+
+### Registration status and price
+
+Each event card shows whether registration is open, closed or invite-only, and what it costs. By default the dashboard hides events whose registration is closed (untick the filter to see them).
+
+```bash
+npm run dev                        # in one terminal
+npm run check:registration         # in another: checks events in the next 180 days
+npm run check:registration -- --all          # re-check everything
+npm run check:registration -- --only <event-id>
+npm run check:registration -- --base https://ncr-connect-lemon.vercel.app
+```
+
+The script opens each event's link, looks for wording like "register now", "registration closed", "sold out" and ₹ prices, and writes `src/data/registration.json`. It can't read Instagram / LinkedIn posts or pages built entirely in JavaScript, and a link to a news article or generic venue calendar has nothing to read — those come back as "status unclear". Fix them by hand in `registration.json` with `"method": "manual"`; the script never overwrites manual entries. Commit the file to update the live site.
 
 ### Venue sweep
 

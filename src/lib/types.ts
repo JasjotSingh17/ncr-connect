@@ -37,6 +37,29 @@ export type DataSourceKind =
   | "api"
   | "manual";
 
+export type RegistrationStatus =
+  | "open"
+  | "closed"
+  | "invite-only"
+  | "unknown";
+
+/** Result of checking an event page for registration status and price. */
+export interface RegistrationInfo {
+  status: RegistrationStatus;
+  /** Ticket / pass price as shown on the page, e.g. "Free", "₹1,500 – ₹25,000". */
+  price?: string;
+  /** Last date to register, ISO YYYY-MM-DD, when the page states one. */
+  deadline?: string;
+  /** Where to register, when it differs from the event link. */
+  registerUrl?: string;
+  /** ISO date the page was checked. */
+  checkedAt: string;
+  /** "auto" = keyword check by scripts/check-registration.mjs; "manual" = a person confirmed it. */
+  method: "auto" | "manual";
+  /** Short quote from the page backing the status, or a note. */
+  evidence?: string;
+}
+
 export interface NcrEvent {
   id: string;
   title: string;
@@ -56,6 +79,7 @@ export interface NcrEvent {
   whyRelevant: string;
   audience: string;
   cost?: string;
+  registration?: RegistrationInfo;
   isPast?: boolean;
 }
 
