@@ -60,8 +60,9 @@ function shouldKeep(item: IndianEventsItem): boolean {
   // Anything at a known NCR expo / summit venue is worth a look, B2B or not.
   if (matchVenue([item.place, item.title, item.description], city)) return true;
 
-  // Arts / education feeds are noisy — require a B2B signal in the text.
-  return hasB2bSignal(...texts);
+  // Arts / education feeds are noisy — require a B2B signal in the listing
+  // itself. Leave the topic out: "Arts & Exhibition" would always match "exhibition".
+  return hasB2bSignal(item.title, item.description, item.place);
 }
 
 function mapItem(item: IndianEventsItem): NcrEvent | null {

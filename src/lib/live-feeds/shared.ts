@@ -16,6 +16,14 @@ const TARGET_CITY_ALIASES: Array<{ city: EventCity; patterns: RegExp[] }> = [
 const NOISE_RE =
   /\b(pool party|belly dance|fan party|comic\s*con|bridal|concert|comedy|music festival|live in concert|dj night|nightlife|party tickets)\b/i;
 
+/**
+ * Stand-up, theatre and other performances. Feeds rarely say "comedy" —
+ * listings read like "X presents a live show at Kamani Auditorium" — so match
+ * how shows are described, not just the genre.
+ */
+const PERFORMANCE_RE =
+  /\b(stand-?up|comedians?|comedy|live shows?|presents a (?:live )?show|shows? (?:is|are) scheduled|is staged|performing arts|musical|theatre|theater|open mic|improv|play (?:at|by)|indoor stadium)\b/i;
+
 const B2B_SIGNAL_RE =
   /\b(expo|exhibition|fair|trade|b2b|conference|summit|conclave|networking|warehous|logistic|packag|textile|apparel|agri|commodity|aftermarket|procurement|cxo|startup|retail|d2c|brand|industrial|machine tool|automation|food\s*pex|fmcg|distributor)\b/i;
 
@@ -47,7 +55,8 @@ export function resolveCity(...texts: Array<string | null | undefined>): EventCi
 }
 
 export function looksLikeNoise(...texts: Array<string | null | undefined>): boolean {
-  return NOISE_RE.test(texts.filter(Boolean).join(" "));
+  const hay = texts.filter(Boolean).join(" ");
+  return NOISE_RE.test(hay) || PERFORMANCE_RE.test(hay);
 }
 
 export function hasB2bSignal(...texts: Array<string | null | undefined>): boolean {
